@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" /><meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Courses — XAL Tech</title>
+<link rel="stylesheet" href="style.css" />
+<style>
+.page-hero { padding: 160px 0 80px; background: var(--ink); position: relative; overflow: hidden; }
+.page-hero__bg { position: absolute; inset: 0; background: radial-gradient(ellipse 60% 80% at 90% 50%, rgba(200,155,60,0.07) 0%, transparent 60%); }
+.page-hero__grid { position: absolute; inset: 0; background-image: linear-gradient(rgba(200,155,60,0.03) 1px,transparent 1px),linear-gradient(90deg,rgba(200,155,60,0.03) 1px,transparent 1px); background-size: 56px 56px; }
+.page-hero__label { font-size: 11px; font-weight: 700; letter-spacing: 0.2em; text-transform: uppercase; color: var(--gold); margin-bottom: 20px; display: flex; align-items: center; gap: 12px; }
+.page-hero__label::before { content: ''; width: 32px; height: 1.5px; background: var(--gold); display: block; }
+.page-hero__title { font-family: var(--ff-display); font-size: clamp(48px, 7vw, 100px); font-weight: 900; line-height: 0.95; letter-spacing: -0.03em; position: relative; z-index: 2; }
+.page-hero__title em { font-style: italic; color: var(--gold); font-weight: 300; }
+.page-hero__sub { font-size: 18px; line-height: 1.75; color: var(--muted-lt); font-weight: 300; max-width: 560px; margin-top: 28px; position: relative; z-index: 2; }
+
+/* FILTER NAV */
+.filter-nav { position: sticky; top: 64px; z-index: 800; background: rgba(8,9,26,0.95); backdrop-filter: blur(12px); border-bottom: 1px solid var(--border); padding: 0; }
+.filter-nav__inner { display: flex; gap: 0; overflow-x: auto; }
+.filter-btn { padding: 18px 24px; font-size: 12px; font-weight: 700; letter-spacing: 0.07em; text-transform: uppercase; color: var(--muted); background: none; border: none; white-space: nowrap; transition: all 0.25s; position: relative; cursor: pointer; }
+.filter-btn::after { content: ''; position: absolute; bottom: 0; left: 0; right: 0; height: 2px; background: var(--gold); transform: scaleX(0); transition: transform 0.3s; }
+.filter-btn:hover, .filter-btn.active { color: var(--white); }
+.filter-btn.active::after { transform: scaleX(1); }
+
+/* COURSES LIST */
+.courses-list { padding: 80px 0 100px; background: var(--ink); }
+.course-block { display: grid; grid-template-columns: 1fr 1.1fr; gap: 72px; align-items: center; padding: 80px 0; border-bottom: 1px solid var(--border); }
+.course-block:last-child { border-bottom: none; }
+.course-block.flipped { direction: rtl; }
+.course-block.flipped > * { direction: ltr; }
+.course-block__text { }
+.course-block__eyebrow { display: flex; align-items: center; gap: 16px; margin-bottom: 16px; }
+.course-block__num { font-family: var(--ff-display); font-size: 11px; font-weight: 900; color: var(--muted); letter-spacing: 0.1em; }
+.course-block__icon { font-size: 28px; }
+.course-block__badge { display: inline-block; background: rgba(200,155,60,0.1); color: var(--gold); font-size: 10px; font-weight: 700; padding: 4px 12px; border-radius: 20px; letter-spacing: 0.1em; text-transform: uppercase; }
+.course-block__badge--new { background: var(--gold); color: var(--ink); }
+.course-block__title { font-family: var(--ff-display); font-size: clamp(32px,4vw,52px); font-weight: 900; line-height: 1.05; letter-spacing: -0.02em; margin-bottom: 20px; }
+.course-block__sub { font-size: 16px; color: var(--muted-lt); line-height: 1.75; font-weight: 300; margin-bottom: 28px; }
+.course-block__details { display: flex; gap: 24px; flex-wrap: wrap; margin-bottom: 32px; }
+.course-detail-item { }
+.course-detail-label { font-size: 10px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); margin-bottom: 4px; }
+.course-detail-value { font-size: 14px; font-weight: 600; color: var(--white); }
+.course-block__points { list-style: none; display: flex; flex-direction: column; gap: 10px; margin-bottom: 32px; }
+.course-block__points li { font-size: 14px; color: var(--muted-lt); display: flex; align-items: flex-start; gap: 10px; }
+.course-block__points li::before { content: '✦'; color: var(--gold); font-size: 10px; margin-top: 3px; flex-shrink: 0; }
+.course-block__img { border-radius: 20px; overflow: hidden; position: relative; }
+.course-block__img-inner { aspect-ratio: 4/3; }
+.course-block__img-tag { position: absolute; top: 20px; left: 20px; background: var(--gold); color: var(--ink); font-size: 11px; font-weight: 700; padding: 6px 14px; border-radius: 20px; letter-spacing: 0.06em; text-transform: uppercase; }
+
+/* HINDI SPECIAL SECTION */
+.hindi-special { background: var(--gold); padding: 80px 0; }
+.hindi-special__inner { display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: center; }
+.hindi-special__title { font-family: var(--ff-display); font-size: clamp(36px,5vw,64px); font-weight: 900; color: var(--ink); line-height: 1.0; margin-bottom: 20px; letter-spacing: -0.025em; }
+.hindi-special__sub { font-size: 16px; color: rgba(8,9,26,0.7); line-height: 1.75; margin-bottom: 32px; }
+.hindi-levels { display: flex; flex-direction: column; gap: 12px; }
+.hindi-level { display: flex; justify-content: space-between; align-items: center; background: rgba(8,9,26,0.12); border-radius: 10px; padding: 16px 22px; }
+.hindi-level__name { font-size: 15px; font-weight: 700; color: var(--ink); }
+.hindi-level__age { font-size: 12px; font-weight: 700; color: rgba(8,9,26,0.6); background: rgba(8,9,26,0.12); padding: 4px 12px; border-radius: 12px; }
+.hindi-script-display { text-align: center; padding: 40px; background: rgba(8,9,26,0.1); border-radius: 16px; }
+.hindi-script-text { font-size: 56px; color: var(--ink); opacity: 0.5; font-weight: 700; font-family: serif; line-height: 1.4; }
+
+@media (max-width: 900px) {
+  .course-block { grid-template-columns: 1fr; gap: 36px; }
+  .course-block.flipped { direction: ltr; }
+  .hindi-special__inner { grid-template-columns: 1fr; }
+  .course-block__details { gap: 16px; }
+}
+</style>
+</head>
+<body>
+    
+</div></div>
+<nav class="nav" id="nav"><a href="index.html" class="nav__logo"><img src="images/xal logo.jpg" alt="XAL Tech Logo" class="nav__logo-img">
+  <div class="nav__logo-name">Xal<em>Tech</em></div></a><ul class="nav__links"><li><a href="index.html">Home</a></li><li><a href="about.html">About</a></li><li><a href="courses.html">Courses</a></li><li><a href="faculty.html">Faculty</a></li><li><a href="gallery.html">Gallery</a></li><li><a href="events.html">Events</a></li><li><a href="contact.html">Contact</a></li></ul><a href="contact.html" class="nav__cta">Book Free Trial</a><div class="nav__burger" onclick="this.closest('body').querySelector('.nav__drawer').classList.toggle('open')"><span></span><span></span><span></span></div></nav>
+<div class="nav__drawer"><a href="index.html">Home</a><a href="about.html">About</a><a href="courses.html">Courses</a><a href="faculty.html">Faculty</a><a href="gallery.html">Gallery</a><a href="events.html">Events</a><a href="contact.html">Contact</a><a href="contact.html" class="cta-mob">Book Free Trial</a></div>
+
+<section class="page-hero">
+  <div class="page-hero__bg"></div><div class="page-hero__grid"></div>
+  <div class="container">
+    <div class="page-hero__label">Our Programmes</div>
+    <h1 class="page-hero__title">Eight paths.<br/><em>One goal.</em></h1>
+    <p class="page-hero__sub">Each XAL programme is designed by subject experts and refined over years of real teaching — to give every child a skill they'll carry for life.</p>
+  </div>
+</section>
+
+<section class="courses-list">
+  <div class="container">
+
+    <!-- ABACUS -->
+    <div class="course-block reveal">
+      <div class="course-block__text">
+        <div class="course-block__eyebrow">
+          <div class="course-block__num">01</div>
+          <div class="course-block__icon">🧮</div>
+          <span class="course-block__badge">Mathematics</span>
+        </div>
+        <h2 class="course-block__title">Abacus</h2>
+        <p class="course-block__sub">The abacus is one of humanity's oldest computing tools — and for good reason. Children who master abacus develop extraordinary mental calculation abilities that last a lifetime. At XAL, we've modernised the ancient method into a joyful, structured programme that produces measurable results.</p>
+        <div class="course-block__details">
+          <div class="course-detail-item"><div class="course-detail-label">Age Group</div><div class="course-detail-value">5–14 years</div></div>
+          <div class="course-detail-item"><div class="course-detail-label">Duration</div><div class="course-detail-value">8 Levels</div></div>
+          <div class="course-detail-item"><div class="course-detail-label">Mode</div><div class="course-detail-value">Online & In-Person</div></div>
+        </div>
+        <ul class="course-block__points">
+          <li>Builds mental arithmetic speed up to 10x faster than conventional methods</li>
+          <li>Improves concentration, memory, and logical reasoning</li>
+          <li>Structured across 8 progressive levels with certification</li>
+          <li>Prepares students for national and international competitions</li>
+        </ul>
+        <a href="contact.html" class="btn btn--gold">Enrol in Abacus →</a>
+      </div>
+      <div class="course-block__img reveal--right">
+        <div class="course-block__img-inner"><img src="images/ABACUS 1.png" alt="Abacus Class at XAL Tech"></div></div>
+        <div class="course-block__img-tag">Ages 5–14</div>
+      </div>
+    
+
+    <!-- VEDIC MATHS -->
+    <div class="course-block flipped reveal">
+      <div class="course-block__text">
+        <div class="course-block__eyebrow"><div class="course-block__num">02</div><div class="course-block__icon">⚡</div><span class="course-block__badge">Mathematics</span></div>
+        <h2 class="course-block__title">Vedic Maths</h2>
+        <p class="course-block__sub">Rooted in ancient Indian mathematics, Vedic Maths offers 16 core sutras (principles) that unlock dramatically faster ways to calculate, multiply, divide, and solve. Students who learn Vedic Maths consistently report that maths shifts from a source of anxiety to a source of pride.</p>
+        <div class="course-block__details">
+          <div class="course-detail-item"><div class="course-detail-label">Age Group</div><div class="course-detail-value">8–16 years</div></div>
+          <div class="course-detail-item"><div class="course-detail-label">Duration</div><div class="course-detail-value">6 Modules</div></div>
+          <div class="course-detail-item"><div class="course-detail-label">Mode</div><div class="course-detail-value">Online & In-Person</div></div>
+        </div>
+        <ul class="course-block__points">
+          <li>16 Vedic sutras covering all core arithmetic operations</li>
+          <li>Proven to improve exam scores by 30–50% on average</li>
+          <li>Techniques applicable to competitive exams (JEE, NEET, SAT)</li>
+          <li>Builds deep number sense and mathematical intuition</li>
+        </ul>
+        <a href="contact.html" class="btn btn--gold">Enrol in Vedic Maths →</a>
+      </div>
+      <div class="course-block__img reveal--left">
+        <div class="course-block__img-inner"><img src="images/ABACUS 1.png" alt="Vedic Maths Class at XAL Tech"></div></div>
+        <div class="course-block__img-tag">Ages 8–16</div>
+      </div>
+    
+
+    <!-- PHONICS -->
+    <div class="course-block reveal">
+      <div class="course-block__text">
+        <div class="course-block__eyebrow"><div class="course-block__num">03</div><div class="course-block__icon">🔤</div><span class="course-block__badge">Language</span></div>
+        <h2 class="course-block__title">Phonics</h2>
+        <p class="course-block__sub">Reading is the foundation of all learning. XAL's Phonics programme uses a systematic, play-based approach that teaches children to decode words by sound, building strong reading, writing, and pronunciation skills that carry them through their entire academic life.</p>
+        <div class="course-block__details">
+          <div class="course-detail-item"><div class="course-detail-label">Age Group</div><div class="course-detail-value">3–8 years</div></div>
+          <div class="course-detail-item"><div class="course-detail-label">Duration</div><div class="course-detail-value">5 Stages</div></div>
+          <div class="course-detail-item"><div class="course-detail-label">Mode</div><div class="course-detail-value">Online & In-Person</div></div>
+        </div>
+        <ul class="course-block__points">
+          <li>Systematic synthetic phonics — the gold standard in reading instruction</li>
+          <li>Play-based activities ensure children learn without frustration</li>
+          <li>Builds reading fluency, spelling accuracy, and oral communication</li>
+          <li>Supports children with dyslexia and other learning differences</li>
+        </ul>
+        <a href="contact.html" class="btn btn--gold">Enrol in Phonics →</a>
+      </div>
+      <div class="course-block__img reveal--right">
+        <div class="course-block__img-inner"><img src="images/ABACUS 1.png" alt="Phonics Class at XAL Tech"></div></div>
+        <div class="course-block__img-tag">Ages 3–8</div>
+      </div>
+    
+
+    <!-- PYTHON -->
+    <div class="course-block flipped reveal">
+      <div class="course-block__text">
+        <div class="course-block__eyebrow"><div class="course-block__num">05</div><div class="course-block__icon">🐍</div><span class="course-block__badge">Technology</span></div>
+        <h2 class="course-block__title">Python Programming</h2>
+        <p class="course-block__sub">The world runs on code. XAL's Python programme introduces children to the logic, creativity, and problem-solving power of programming — through fun projects, real challenges, and beginner-friendly lessons that make coding feel like a superpower, not a subject.</p>
+        <div class="course-block__details">
+          <div class="course-detail-item"><div class="course-detail-label">Age Group</div><div class="course-detail-value">10+ years</div></div>
+          <div class="course-detail-item"><div class="course-detail-label">Duration</div><div class="course-detail-value">4 Levels</div></div>
+          <div class="course-detail-item"><div class="course-detail-label">Mode</div><div class="course-detail-value">Online & In-Person</div></div>
+        </div>
+        <ul class="course-block__points">
+          <li>Python basics through real-world mini-projects (games, calculators, apps)</li>
+          <li>Develops logical thinking, pattern recognition, and algorithmic reasoning</li>
+          <li>Prepares students for future STEM and computer science pathways</li>
+          <li>No prior coding experience required</li>
+        </ul>
+        <a href="contact.html" class="btn btn--gold">Enrol in Python →</a>
+      </div>
+      <div class="course-block__img reveal--left">
+        <div class="course-block__img-inner"><img src="images/ABACUS 1.png " alt="Python Class at XAL Tech"></div></div>
+        <div class="course-block__img-tag">Ages 10+</div>
+      </div>
+    
+
+    <!-- HANDWRITING -->
+    <div class="course-block reveal">
+      <div class="course-block__text">
+        <div class="course-block__eyebrow"><div class="course-block__num">06</div><div class="course-block__icon">🖊️</div><span class="course-block__badge">Skills</span></div>
+        <h2 class="course-block__title">Handwriting Skills</h2>
+        <p class="course-block__sub">In a world of keyboards, beautiful handwriting remains a powerful skill — one that reflects clarity of thought, sharpens focus, and still makes a lasting impression. XAL's structured programme transforms messy writing into confident, consistent penmanship.</p>
+        <div class="course-block__details">
+          <div class="course-detail-item"><div class="course-detail-label">Age Group</div><div class="course-detail-value">4–12 years</div></div>
+          <div class="course-detail-item"><div class="course-detail-label">Duration</div><div class="course-detail-value">3 Levels</div></div>
+          <div class="course-detail-item"><div class="course-detail-label">Mode</div><div class="course-detail-value">In-Person Preferred</div></div>
+        </div>
+        <ul class="course-block__points">
+          <li>Develops fine motor skills through structured daily practice</li>
+          <li>Covers print and cursive writing styles</li>
+          <li>Proven to improve focus and cognitive processing in young learners</li>
+          <li>Builds confidence visible in every piece of written work</li>
+        </ul>
+        <a href="contact.html" class="btn btn--gold">Enrol in Handwriting →</a>
+      </div>
+      <div class="course-block__img reveal--right">
+        <div class="course-block__img-inner"><img src="images/ABACUS 1.png" alt="Handwriting Class at XAL Tech"></div></div>
+        <div class="course-block__img-tag">Ages 4–12</div>
+      </div>
+    
+    
+
+    <!-- TUITION -->
+    <div class="course-block flipped reveal">
+      <div class="course-block__text">
+        <div class="course-block__eyebrow"><div class="course-block__num">07</div><div class="course-block__icon">📚</div><span class="course-block__badge">Academic Support</span></div>
+        <h2 class="course-block__title">Academic Tuition</h2>
+        <p class="course-block__sub">Aligned with school syllabi and designed around the individual child, XAL's Academic Tuition programme provides the personalised attention that classroom teaching can't always offer. Whether catching up or pushing ahead, every student finds their stride.</p>
+        <div class="course-block__details">
+          <div class="course-detail-item"><div class="course-detail-label">Grades</div><div class="course-detail-value">1–10</div></div>
+          <div class="course-detail-item"><div class="course-detail-label">Subjects</div><div class="course-detail-value">Maths, Science, English</div></div>
+          <div class="course-detail-item"><div class="course-detail-label">Mode</div><div class="course-detail-value">Online & In-Person</div></div>
+        </div>
+        <ul class="course-block__points">
+          <li>Curriculum-aligned with CBSE, ICSE, State Board and international syllabi</li>
+          <li>Small batch sizes ensure individual attention every session</li>
+          <li>Weekly progress reports shared with parents</li>
+          <li>Exam preparation support and mock test series</li>
+        </ul>
+        <a href="contact.html" class="btn btn--gold">Enquire About Tuition →</a>
+      </div>
+      <div class="course-block__img reveal--left">
+        <div class="course-block__img-inner"><img src="images/ABACUS 1.png" alt="Tuition Class at XAL Tech"></div></div>
+        <div class="course-block__img-tag">Grades 1–10</div>
+      </div>
+    
+    
+
+    <!-- CHIP DESIGN -->
+    <div class="course-block reveal">
+      <div class="course-block__text">
+        <div class="course-block__eyebrow"><div class="course-block__num">08</div><div class="course-block__icon">🔬</div><span class="course-block__badge">Technology</span></div>
+        <h2 class="course-block__title">Chip Design</h2>
+        <p class="course-block__sub">A pioneering programme that introduces teenagers to the fascinating world of electronics and semiconductor design. As the global chip industry grows, XAL gives young learners a head start in understanding the technology that powers every device in the modern world.</p>
+        <div class="course-block__details">
+          <div class="course-detail-item"><div class="course-detail-label">Age Group</div><div class="course-detail-value">14+ years</div></div>
+          <div class="course-detail-item"><div class="course-detail-label">Duration</div><div class="course-detail-value">2 Modules</div></div>
+          <div class="course-detail-item"><div class="course-detail-label">Mode</div><div class="course-detail-value">Online & In-Person</div></div>
+        </div>
+        <ul class="course-block__points">
+          <li>Introduction to digital electronics and logic circuits</li>
+          <li>Semiconductor fundamentals explained for young learners</li>
+          <li>Hands-on projects and simulation exercises</li>
+          <li>Ideal pathway into engineering, VLSI, and STEM careers</li>
+        </ul>
+        <a href="contact.html" class="btn btn--gold">Enrol in Chip Design →</a>
+      </div>
+      <div class="course-block__img reveal--right">
+        <div class="course-block__img-inner"><img src="images/ABACUS 1.png" alt="Chip Design Class at XAL Tech"></div></div>
+        <div class="course-block__img-tag">Ages 14+</div>
+      </div>
+    
+
+  </div>
+</section>
+
+<!-- HINDI SPECIAL -->
+<section class="hindi-special">
+  <div class="container">
+    <div class="hindi-special__inner">
+      <div class="reveal">
+        <div style="display:flex;align-items:center;gap:12px;margin-bottom:16px">
+          <div style="width:28px;height:2px;background:var(--ink);opacity:0.4"></div>
+          <span style="font-size:11px;font-weight:700;letter-spacing:0.2em;text-transform:uppercase;color:var(--ink);opacity:0.6">Language Programme</span>
+        </div>
+        <h2 class="hindi-special__title">Hindi Language &amp; Literature</h2>
+        <p class="hindi-special__sub">Explore the beauty, depth, and cultural richness of Hindi — one of the world's most spoken languages. Available for all ages, online and in-person, with levels from Foundation to Advanced.</p>
+        <div class="hindi-levels">
+          <div class="hindi-level"><div class="hindi-level__name">🌱 Foundation — Script, sounds, basic words</div><div class="hindi-level__age">Ages 5–8</div></div>
+          <div class="hindi-level"><div class="hindi-level__name">📖 Intermediate — Grammar, sentences, reading</div><div class="hindi-level__age">Ages 9–13</div></div>
+          <div class="hindi-level"><div class="hindi-level__name">🎓 Advanced — Literature, composition, fluency</div><div class="hindi-level__age">Ages 14+</div></div>
+          
+        </div>
+        <a href="contact.html" class="btn btn--cream" style="margin-top:32px">Enrol in Hindi Classes →</a>
+      </div>
+      <div class="reveal" style="transition-delay:0.15s">
+        <div class="hindi-script-display">
+          <div class="hindi-script-text">अ आ इ ई<br/>क ख ग घ<br/>हिन्दी</div>
+        </div>
+        <div style="margin-top:20px;background:rgba(8,9,26,0.12);border-radius:12px;padding:24px">
+          <div style="font-size:14px;font-weight:600;color:var(--ink);margin-bottom:8px">Why learn Hindi?</div>
+          <div style="font-size:13px;color:rgba(8,9,26,0.65);line-height:1.7">Hindi is spoken by 600+ million people worldwide. For Indian diaspora families, it's also a gateway to culture, identity, and connection — making it one of the most meaningful languages a child can learn.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+  
+</section>
+
+<footer class="footer"><div class="container"><div class="footer__grid"><div><div class="nav__logo" style="margin-bottom:0"><div class="nav__logo-badge">XAL</div><div class="nav__logo-name">Xal<em>Tech</em></div></div><p class="footer__brand-about">eXtreme Academy of Learning (XAL) — shaping tomorrow's thinkers, creators, and leaders through joyful, purposeful education since 2018.</p><div class="footer__socials"><a href="#" class="footer__social">f</a><a href="https://www.linkedin.com/in/xal?utm_source=share_via&utm_content=profile&utm_medium=member_android" class="footer__social">in</a><a href="https://www.instagram.com/xal_india?igsh=MW90cjJqNWV0Zzg2eQ==" class="footer__social">ig</a><a href="https://youtube.com/@xaltech192?si=JIl0Swx0CTAFMocG" class="footer__social">yt</a></div></div><div><div class="footer__col-head">Programmes</div><ul class="footer__col-links"><li><a href="courses.html">Abacus</a></li><li><a href="courses.html">Vedic Maths</a></li><li><a href="courses.html">Phonics</a></li><li><a href="courses.html">Hindi Classes </a></li><li><a href="courses.html">Python Programming</a></li></ul></div><div><div class="footer__col-head">Explore</div><ul class="footer__col-links"><li><a href="about.html">About XAL</a></li><li><a href="faculty.html">Our Faculty</a></li><li><a href="events.html">Events</a></li><li><a href="gallery.html">Gallery</a></li><li><a href="contact.html">Contact</a></li></ul></div><div><div class="footer__col-head">Contact</div><ul class="footer__col-links"><li><a href="tel:+917397784811">+91 73977 84811</a></li><li><a href="#">Chennai, Tamil Nadu</a></li></ul></div></div><div class="footer__bottom"><p>© 2026 eXtreme Academy of Learning. All rights reserved.</p><p>Designed with purpose · Built for excellence</p></div></div></footer>
+<a href="https://wa.me/917397784811" target="_blank" class="wa">💬<div class="wa__tip">Chat on WhatsApp</div></a>
+<script src="xal.js"></script>
+</body>
+</html>

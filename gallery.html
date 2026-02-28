@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>Gallery — XAL Tech</title>
+<link rel="stylesheet" href="style.css"/>
+<style>
+.page-hero{padding:160px 0 80px;background:var(--ink);position:relative;overflow:hidden}
+.page-hero__bg{position:absolute;inset:0;background:radial-gradient(ellipse 60% 80% at 90% 50%,rgba(200,155,60,0.07) 0%,transparent 60%)}
+.page-hero__grid{position:absolute;inset:0;background-image:linear-gradient(rgba(200,155,60,0.03) 1px,transparent 1px),linear-gradient(90deg,rgba(200,155,60,0.03) 1px,transparent 1px);background-size:56px 56px}
+.page-hero__label{font-size:11px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);margin-bottom:20px;display:flex;align-items:center;gap:12px}
+.page-hero__label::before{content:'';width:32px;height:1.5px;background:var(--gold);display:block}
+.page-hero__title{font-family:var(--ff-display);font-size:clamp(48px,7vw,100px);font-weight:900;line-height:.95;letter-spacing:-.03em;position:relative;z-index:2}
+.page-hero__title em{font-style:italic;color:var(--gold);font-weight:300}
+.page-hero__sub{font-size:18px;line-height:1.75;color:var(--muted-lt);font-weight:300;max-width:560px;margin-top:28px;position:relative;z-index:2}
+
+/* FILTER */
+.filter-bar{padding:32px 0;background:var(--ink-mid);border-bottom:1px solid var(--border)}
+.filter-bar__inner{display:flex;gap:10px;flex-wrap:wrap}
+.f-btn{padding:9px 20px;font-size:12px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;border-radius:6px;cursor:pointer;transition:all .25s;background:transparent;border:1.5px solid var(--border);color:var(--muted)}
+.f-btn.active,.f-btn:hover{background:var(--gold);border-color:var(--gold);color:var(--ink)}
+
+/* GALLERY LAYOUT */
+.gallery-section{padding:60px 0 100px;background:var(--ink)}
+
+/* Masonry-inspired editorial grid */
+.gallery-masonry{display:grid;grid-template-columns:repeat(12,1fr);grid-auto-rows:80px;gap:12px;margin-bottom:12px}
+
+.g-item{border-radius:12px;overflow:hidden;position:relative;cursor:pointer}
+.g-item:nth-child(1){grid-column:span 5;grid-row:span 5}
+.g-item:nth-child(2){grid-column:span 4;grid-row:span 3}
+.g-item:nth-child(3){grid-column:span 3;grid-row:span 3}
+.g-item:nth-child(4){grid-column:span 4;grid-row:span 2}
+.g-item:nth-child(5){grid-column:span 3;grid-row:span 2}
+.g-item:nth-child(6){grid-column:span 5;grid-row:span 4}
+.g-item:nth-child(7){grid-column:span 4;grid-row:span 4}
+.g-item:nth-child(8){grid-column:span 3;grid-row:span 4}
+.g-item:nth-child(9){grid-column:span 4;grid-row:span 3}
+.g-item:nth-child(10){grid-column:span 5;grid-row:span 3}
+.g-item:nth-child(11){grid-column:span 3;grid-row:span 3}
+.g-item:nth-child(12){grid-column:span 5;grid-row:span 3}
+
+.g-ph{width:100%;height:100%;background:var(--ink-mid);border:1px solid var(--border);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;transition:transform .5s;border-radius:inherit}
+.g-item:hover .g-ph{transform:scale(1.03)}
+.g-ph__icon{font-size:32px;opacity:.2}
+.g-ph__label{font-size:10px;color:var(--muted);letter-spacing:.1em;text-transform:uppercase;text-align:center;padding:0 8px}
+
+.g-overlay{position:absolute;inset:0;background:linear-gradient(to top,rgba(8,9,26,.9) 0%,transparent 50%);display:flex;flex-direction:column;justify-content:flex-end;padding:20px;opacity:0;transition:opacity .35s;border-radius:inherit}
+.g-item:hover .g-overlay{opacity:1}
+.g-overlay__title{font-family:var(--ff-display);font-size:16px;font-weight:700;margin-bottom:4px}
+.g-overlay__meta{font-size:11px;color:var(--gold);font-weight:600;letter-spacing:.06em;text-transform:uppercase}
+.g-overlay__cat{position:absolute;top:14px;right:14px;background:rgba(8,9,26,.7);backdrop-filter:blur(8px);color:var(--white);font-size:10px;font-weight:700;padding:4px 10px;border-radius:12px;letter-spacing:.06em;text-transform:uppercase}
+
+/* VIDEO FEATURE */
+.video-feature{padding:80px 0;background:var(--ink-mid)}
+.video-feature__inner{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center}
+.video-feature__text .section-title{margin-bottom:16px}
+.video-feature__body{font-size:15px;color:var(--muted-lt);line-height:1.75;margin-bottom:28px;font-weight:300}
+.video-placeholder{border-radius:16px;overflow:hidden;position:relative}
+.video-placeholder__inner{width:100%;aspect-ratio:16/9;background:var(--ink);border:1px solid var(--border);display:flex;align-items:center;justify-content:center;border-radius:16px}
+.video-play{width:72px;height:72px;background:var(--gold);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:28px;cursor:pointer;transition:all .3s;padding-left:6px}
+.video-play:hover{transform:scale(1.1);box-shadow:0 12px 36px rgba(200,155,60,.4)}
+
+/* UPLOAD CTA */
+.upload-cta{background:var(--gold);padding:60px 0;text-align:center}
+.upload-cta h2{font-family:var(--ff-display);font-size:clamp(28px,3.5vw,44px);font-weight:900;color:var(--ink);margin-bottom:12px}
+.upload-cta p{font-size:16px;color:rgba(8,9,26,.65);margin-bottom:28px}
+
+@media(max-width:900px){
+  .gallery-masonry{grid-template-columns:repeat(6,1fr);grid-auto-rows:60px}
+  .g-item:nth-child(1){grid-column:span 6;grid-row:span 4}
+  .g-item:nth-child(2){grid-column:span 3;grid-row:span 3}
+  .g-item:nth-child(3){grid-column:span 3;grid-row:span 3}
+  .g-item:nth-child(4){grid-column:span 3;grid-row:span 3}
+  .g-item:nth-child(5){grid-column:span 3;grid-row:span 3}
+  .g-item:nth-child(6){grid-column:span 4;grid-row:span 3}
+  .g-item:nth-child(7){grid-column:span 2;grid-row:span 3}
+  .g-item:nth-child(8){grid-column:span 6;grid-row:span 3}
+  .g-item:nth-child(9){grid-column:span 3;grid-row:span 3}
+  .g-item:nth-child(10){grid-column:span 3;grid-row:span 3}
+  .g-item:nth-child(11){grid-column:span 3;grid-row:span 3}
+  .g-item:nth-child(12){grid-column:span 3;grid-row:span 3}
+  .video-feature__inner{grid-template-columns:1fr}
+}
+@media(max-width:600px){
+  .gallery-masonry{grid-template-columns:1fr 1fr;grid-auto-rows:140px}
+  .g-item{grid-column:span 1!important;grid-row:span 1!important}
+}
+</style>
+</head>
+<body>
+    
+<nav class="nav" id="nav"><a href="index.html" class="nav__logo"><img src="images/xal logo.jpg" alt="XAL Tech Logo" class="nav__logo-img">
+  <div class="nav__logo-name">Xal<em>Tech</em></div></a><ul class="nav__links"><li><a href="index.html">Home</a></li><li><a href="about.html">About</a></li><li><a href="courses.html">Courses</a></li><li><a href="faculty.html">Faculty</a></li><li><a href="gallery.html">Gallery</a></li><li><a href="events.html">Events</a></li><li><a href="contact.html">Contact</a></li></ul><a href="contact.html" class="nav__cta">Book Free Trial</a><div class="nav__burger" onclick="this.closest('body').querySelector('.nav__drawer').classList.toggle('open')"><span></span><span></span><span></span></div></nav>
+<div class="nav__drawer"><a href="index.html">Home</a><a href="about.html">About</a><a href="courses.html">Courses</a><a href="faculty.html">Faculty</a><a href="gallery.html">Gallery</a><a href="events.html">Events</a><a href="contact.html">Contact</a><a href="contact.html" class="cta-mob">Book Free Trial</a></div>
+
+<section class="page-hero">
+  <div class="page-hero__bg"></div><div class="page-hero__grid"></div>
+  <div class="container">
+    <div class="reveal">
+      <div class="page-hero__label">Photo Gallery</div>
+      <h1 class="page-hero__title">A glimpse into<br/>life at <em>XAL</em></h1>
+      <p class="page-hero__sub">From daily classroom moments to milestone events — captured here are the memories that remind us why we do what we do.</p>
+    </div>
+  </div>
+</section>
+
+
+<!-- GALLERY -->
+<section class="gallery-section">
+  <div class="container--wide">
+    <div class="gallery-masonry reveal">
+      <div class="g-item">
+        <img src="images/hero.jpeg" alt="Abacus Class">
+         <div class="g-overlay"><div class="g-overlay__title">XAL Classroom Moments</div><div class="g-overlay__meta">Classroom Life</div><div class="g-overlay__cat">Classroom</div></div>
+      </div>
+      <div class="g-item">
+        <img src="images/hero.jpeg" alt="Abacus Class">
+        <div class="g-overlay"><div class="g-overlay__title">Abacus in Action</div><div class="g-overlay__meta">Classroom Life</div><div class="g-overlay__cat">Abacus</div></div>
+      </div>
+      <div class="g-item">
+        <img src="images/hero.jpeg" alt="Online Session">
+        <div class="g-overlay"><div class="g-overlay__title">Online Learning</div><div class="g-overlay__meta">Online Classes</div><div class="g-overlay__cat">Online</div></div>
+      </div>
+      <div class="g-item">
+        <img src="images/hero.jpeg" alt="Competition Day">
+        <div class="g-overlay"><div class="g-overlay__title">State Championship 2024</div><div class="g-overlay__meta">Events</div><div class="g-overlay__cat">Event</div></div>
+      </div>
+      <div class="g-item">
+       <img src="images/hero.jpeg" alt="Abacus Class">      
+        <div class="g-overlay"><div class="g-overlay__title">Vedic Maths Workshop</div><div class="g-overlay__meta">Classroom Life</div><div class="g-overlay__cat">Vedic Maths</div></div>
+      </div>
+      <div class="g-item">
+        <img src="images/hero.jpeg" alt="Graduation Day">
+        <div class="g-overlay"><div class="g-overlay__title">Annual Graduation 2024</div><div class="g-overlay__meta">Events & Celebrations</div><div class="g-overlay__cat">Event</div></div>
+      </div>
+      <div class="g-item">
+       <img src="images/hero.jpeg" alt="Abacus Class">
+        <div class="g-overlay"><div class="g-overlay__title">Phonics — Making Words Fun</div><div class="g-overlay__meta">Classroom Life</div><div class="g-overlay__cat">Phonics</div></div>
+      </div>
+      <div class="g-item">
+        <img src="images/hero.jpeg" alt="Python Class">
+        <div class="g-overlay"><div class="g-overlay__title">Young Coders at Work</div><div class="g-overlay__meta">Classroom Life</div><div class="g-overlay__cat">Python</div></div>
+      </div>
+      <div class="g-item">
+        <img src="images/hero.jpeg" alt="Abacus Class">
+        <div class="g-overlay"><div class="g-overlay__title">Certificate Distribution Day</div><div class="g-overlay__meta">Achievements</div><div class="g-overlay__cat">Achievement</div></div>
+      </div>
+      <div class="g-item">
+        <img src="images/hero.jpeg" alt="Faculty Photo">
+        <div class="g-overlay"><div class="g-overlay__title">XAL Faculty Team</div><div class="g-overlay__meta">Faculty</div><div class="g-overlay__cat">Faculty</div></div>
+      </div>
+      <div class="g-item">
+        <img src="images/hero.jpeg" alt="Parent Day">
+        <div class="g-overlay"><div class="g-overlay__title">Parent-Teacher Meet 2024</div><div class="g-overlay__meta">Events</div><div class="g-overlay__cat">Event</div></div>
+      </div>
+      <div class="g-item">
+        <img src="images/hero.jpeg" alt="Hindi Class">
+        <div class="g-overlay"><div class="g-overlay__title">Hindi Classes — First Batch</div><div class="g-overlay__meta">New Programme</div><div class="g-overlay__cat">Hindi</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- VIDEO FEATURE -->
+<section class="video-feature">
+  <div class="container">
+    <div class="video-feature__inner">
+      <div class="reveal">
+        <div class="eyebrow"><span>XAL in Motion</span></div>
+        <h2 class="section-title" style="margin-bottom:16px">See what a day<br/>at XAL <em>feels like</em></h2>
+        <p class="video-feature__body">Words can describe it. Photos can capture it. But only a video can truly show the energy, joy, and genuine learning that happens at XAL every single day.</p>
+        <a href="contact.html" class="btn btn--gold">Book a Visit →</a>
+      </div>
+      <div class="video-placeholder reveal--right">
+        <div class="video-placeholder__inner">
+          <iframe 
+            width="560" height="315" 
+            src="https://www.youtube.com/embed/zRZwOrj_Iu4?si=aogTl6vCCJch5Goo" title="YouTube video player"
+            frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin"
+            allowfullscreen>
+          </iframe>
+        </div>       
+         <div style="margin-top:14px;text-align:center;font-size:13px;color:var(--muted)">XAL Academy — Campus & Classes Tour</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- UPLOAD CTA -->
+<div class="upload-cta reveal">
+  <div class="container">
+    <h2>Are you a parent with XAL memories?</h2>
+    <p>Share your child's XAL moments with us and we'll feature them in our gallery.</p>
+    <a href="contact.html" class="btn btn--cream">Share Your Photos →</a>
+  </div>
+</div>
+
+<footer class="footer"><div class="container"><div class="footer__grid"><div><div class="nav__logo" style="margin-bottom:0"><div class="nav__logo-badge">XAL</div><div class="nav__logo-name">Xal<em>Tech</em></div></div><p class="footer__brand-about">eXtreme Academy of Learning (XAL) — shaping tomorrow's thinkers, creators, and leaders through joyful, purposeful education since 2018.</p><div class="footer__socials"><a href="#" class="footer__social">f</a><a href="https://www.linkedin.com/in/xal?utm_source=share_via&utm_content=profile&utm_medium=member_android" class="footer__social">in</a><a href="https://www.instagram.com/xal_india?igsh=MW90cjJqNWV0Zzg2eQ==" class="footer__social">ig</a><a href="https://youtube.com/@xaltech192?si=JIl0Swx0CTAFMocG" class="footer__social">yt</a></div></div><div><div class="footer__col-head">Programmes</div><ul class="footer__col-links"><li><a href="courses.html">Abacus</a></li><li><a href="courses.html">Vedic Maths</a></li><li><a href="courses.html">Phonics</a></li><li><a href="courses.html">Hindi Classes </a></li></ul></div><div><div class="footer__col-head">Explore</div><ul class="footer__col-links"><li><a href="about.html">About XAL</a></li><li><a href="faculty.html">Our Faculty</a></li><li><a href="events.html">Events</a></li><li><a href="gallery.html">Gallery</a></li><li><a href="contact.html">Contact</a></li></ul></div><div><div class="footer__col-head">Contact</div><ul class="footer__col-links"><li><a href="tel:+917397784811">+91 73977 84811</a></li><li><a href="#">Chennai, Tamil Nadu</a></li></ul></div></div><div class="footer__bottom"><p>© 2026 eXtreme Academy of Learning. All rights reserved.</p><p>Designed with purpose · Built for excellence</p></div></div></footer>
+<a href="https://wa.me/917397784811" target="_blank" class="wa">💬<div class="wa__tip">Chat on WhatsApp</div></a>
+<script src="xal.js"></script>
+<script>
+document.querySelectorAll('.f-btn').forEach(btn=>{
+  btn.addEventListener('click',()=>{
+    document.querySelectorAll('.f-btn').forEach(b=>b.classList.remove('active'));
+    btn.classList.add('active');
+  });
+});
+</script>
+</body>
+</html>

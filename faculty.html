@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>Faculty — XAL Tech</title>
+<link rel="stylesheet" href="style.css"/>
+<style>
+.page-hero{padding:160px 0 80px;background:var(--ink);position:relative;overflow:hidden}
+.page-hero__bg{position:absolute;inset:0;background:radial-gradient(ellipse 60% 80% at 90% 50%,rgba(200,155,60,0.07) 0%,transparent 60%)}
+.page-hero__grid{position:absolute;inset:0;background-image:linear-gradient(rgba(200,155,60,0.03) 1px,transparent 1px),linear-gradient(90deg,rgba(200,155,60,0.03) 1px,transparent 1px);background-size:56px 56px}
+.page-hero__label{font-size:11px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);margin-bottom:20px;display:flex;align-items:center;gap:12px}
+.page-hero__label::before{content:'';width:32px;height:1.5px;background:var(--gold);display:block}
+.page-hero__title{font-family:var(--ff-display);font-size:clamp(48px,7vw,100px);font-weight:900;line-height:.95;letter-spacing:-.03em;position:relative;z-index:2}
+.page-hero__title em{font-style:italic;color:var(--gold);font-weight:300}
+.page-hero__sub{font-size:18px;line-height:1.75;color:var(--muted-lt);font-weight:300;max-width:560px;margin-top:28px;position:relative;z-index:2}
+
+/* FACULTY INTRO */
+.faculty-intro{padding:100px 0;background:var(--cream);color:var(--ink)}
+.faculty-intro__inner{display:grid;grid-template-columns:1fr 1.2fr;gap:80px;align-items:center}
+.faculty-intro__title{font-family:var(--ff-display);font-size:clamp(32px,4vw,52px);font-weight:900;color:var(--ink);margin-bottom:20px;line-height:1.05;letter-spacing:-.02em}
+.faculty-intro__title em{font-style:italic;color:var(--gold);font-weight:300}
+.faculty-intro__body{font-size:15px;color:#44516A;line-height:1.75}
+.faculty-intro__stats{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:36px}
+.fi-stat{background:var(--cream-dk);border-radius:12px;padding:24px}
+.fi-stat__num{font-family:var(--ff-display);font-size:40px;font-weight:900;color:var(--gold)}
+.fi-stat__label{font-size:12px;color:#44516A;letter-spacing:.08em;text-transform:uppercase;margin-top:4px}
+.faculty-intro__visual{border-radius:20px;overflow:hidden}
+
+/* FACULTY GRID */
+.faculty-grid-section{padding:100px 0;background:var(--ink)}
+.faculty-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:28px}
+.faculty-card{background:var(--ink-mid);border:1px solid var(--border);border-radius:20px;overflow:hidden;transition:all .4s}
+.faculty-card:hover{border-color:var(--gold);transform:translateY(-6px)}
+.faculty-card--featured{background:var(--gold);border-color:var(--gold-lt)}
+.faculty-card--featured .fc-name,.faculty-card--featured .fc-title,.faculty-card--featured .fc-desc,.faculty-card--featured .fc-exp-label,.faculty-card--featured .fc-exp-val{color:var(--ink)}
+.faculty-card--featured .fc-tag{background:rgba(8,9,26,.15);color:var(--ink)}
+.fc-img{width:100%;height:260px;overflow:hidden;border-bottom:1px solid var(--border)}
+.faculty-card--featured .fc-img{border-color:rgba(8,9,26,.15)}
+.fc-body{padding:28px}
+.fc-tag{display:inline-block;background:rgba(200,155,60,.1);color:var(--gold);font-size:10px;font-weight:700;padding:4px 12px;border-radius:20px;letter-spacing:.1em;text-transform:uppercase;margin-bottom:14px}
+.fc-name{font-family:var(--ff-display);font-size:22px;font-weight:900;margin-bottom:4px}
+.fc-title{font-size:13px;color:var(--muted);margin-bottom:16px}
+.fc-desc{font-size:13px;color:var(--muted);line-height:1.65;margin-bottom:20px}
+.fc-exp{display:flex;gap:20px}
+.fc-exp-item{}
+.fc-exp-label{font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:2px}
+.fc-exp-val{font-size:14px;font-weight:700;color:var(--white)}
+
+/* QUOTE */
+.faculty-quote{background:var(--ink-mid);padding:80px 0}
+.faculty-quote__inner{max-width:800px;margin:0 auto;text-align:center}
+.faculty-quote__mark{font-family:var(--ff-display);font-size:80px;color:rgba(200,155,60,.15);line-height:1;margin-bottom:-16px}
+.faculty-quote__text{font-family:var(--ff-serif);font-style:italic;font-size:clamp(22px,2.5vw,32px);line-height:1.55;color:rgba(255,255,255,.85);margin-bottom:28px}
+.faculty-quote__author{font-size:13px;color:var(--gold);font-weight:700;letter-spacing:.08em;text-transform:uppercase}
+
+/* JOIN */
+.join{padding:100px 0;background:var(--cream);color:var(--ink)}
+.join__inner{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center}
+.join__title{font-family:var(--ff-display);font-size:clamp(32px,4vw,52px);font-weight:900;color:var(--ink);line-height:1.05;margin-bottom:20px;letter-spacing:-.02em}
+.join__title em{font-style:italic;color:var(--gold);font-weight:300}
+.join__body{font-size:15px;color:#44516A;line-height:1.75;margin-bottom:32px}
+.join__perks{display:flex;flex-direction:column;gap:14px}
+.join__perk{display:flex;align-items:flex-start;gap:14px;font-size:14px;color:#44516A}
+.join__perk::before{content:'✦';color:var(--gold);font-size:11px;margin-top:2px;flex-shrink:0}
+.join__form{background:var(--cream-dk);border-radius:16px;padding:36px}
+.jf-group{margin-bottom:18px}
+.jf-group label{display:block;font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#44516A;margin-bottom:7px}
+.jf-group input,.jf-group select,.jf-group textarea{width:100%;background:var(--white);border:1.5px solid rgba(0,0,0,.1);border-radius:8px;padding:13px 16px;font-size:14px;font-family:var(--ff-body);color:var(--ink);outline:none;transition:border-color .25s}
+.jf-group input:focus,.jf-group select:focus,.jf-group textarea:focus{border-color:var(--gold)}
+.jf-group textarea{min-height:100px;resize:vertical}
+.jf-group select{appearance:none;cursor:pointer}
+.jf-submit{width:100%;background:var(--ink);color:var(--white);border:none;border-radius:8px;padding:15px;font-size:13px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;cursor:pointer;transition:all .25s;font-family:var(--ff-body)}
+.jf-submit:hover{background:var(--ink-mid);transform:translateY(-1px)}
+
+@media(max-width:900px){
+  .faculty-intro__inner{grid-template-columns:1fr}
+  .faculty-intro__visual{display:none}
+  .faculty-grid{grid-template-columns:1fr 1fr}
+  .join__inner{grid-template-columns:1fr}
+}
+@media(max-width:600px){
+  .faculty-grid{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+    
+<nav class="nav" id="nav"><a href="index.html" class="nav__logo"><img src="images/xal logo.jpg" alt="XAL Tech Logo" class="nav__logo-img">
+  <div class="nav__logo-name">Xal<em>Tech</em></div></a><ul class="nav__links"><li><a href="index.html">Home</a></li><li><a href="about.html">About</a></li><li><a href="courses.html">Courses</a></li><li><a href="faculty.html">Faculty</a></li><li><a href="gallery.html">Gallery</a></li><li><a href="events.html">Events</a></li><li><a href="contact.html">Contact</a></li></ul><a href="contact.html" class="nav__cta">Book Free Trial</a><div class="nav__burger" onclick="this.closest('body').querySelector('.nav__drawer').classList.toggle('open')"><span></span><span></span><span></span></div></nav>
+<div class="nav__drawer"><a href="index.html">Home</a><a href="about.html">About</a><a href="courses.html">Courses</a><a href="faculty.html">Faculty</a><a href="gallery.html">Gallery</a><a href="events.html">Events</a><a href="contact.html">Contact</a><a href="contact.html" class="cta-mob">Book Free Trial</a></div>
+
+<section class="page-hero">
+  <div class="page-hero__bg"></div><div class="page-hero__grid"></div>
+  <div class="container">
+    <div class="reveal">
+      <div class="page-hero__label">Lead Faculty Team</div>
+      <h1 class="page-hero__title">The people<br/>behind every<br/><em>breakthrough</em></h1>
+      <p class="page-hero__sub">Our faculty aren't just teachers — they're mentors who invest in every child personally, professionally, and with genuine care for their future.</p>
+    </div>
+  </div>
+</section>
+
+<!-- FACULTY INTRO -->
+<section class="faculty-intro">
+  <div class="container">
+    <div class="faculty-intro__inner">
+      <div>
+        <div class="eyebrow reveal" style="--gold:var(--gold)"><span>Our Teaching Philosophy</span></div>
+        <h2 class="faculty-intro__title reveal" style="transition-delay:.1s">Teachers who <em>remember</em> what it felt like to be a student</h2>
+        <p class="faculty-intro__body reveal" style="transition-delay:.15s">Every instructor at XAL is selected not just for their subject expertise, but for their ability to connect with children, adapt to different learning styles, and make every session feel engaging — never overwhelming. Our team undergoes continuous training to stay at the forefront of educational best practices.</p>
+        <div class="faculty-intro__stats reveal" style="transition-delay:.2s">
+          <div class="fi-stat"><div class="fi-stat__num">6+</div><div class="fi-stat__label">Years avg. experience</div></div>
+          <div class="fi-stat"><div class="fi-stat__num">100%</div><div class="fi-stat__label">Subject-certified</div></div>
+          <div class="fi-stat"><div class="fi-stat__num">3</div><div class="fi-stat__label">Countries taught across</div></div>
+          <div class="fi-stat"><div class="fi-stat__num">98%</div><div class="fi-stat__label">Student satisfaction</div></div>
+        </div>
+      </div>
+      <div class="faculty-intro__visual reveal--right">
+        <img src="images/Teacher Group Photo.png" alt="XAL Teaching Faculty Team">
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FACULTY GRID -->
+<section class="faculty-grid-section">
+  <div class="container">
+    <div class="eyebrow reveal" style="justify-content:center;margin-bottom:16px"><span>Meet the Team</span></div>
+    <h2 class="section-title reveal" style="text-align:center;margin-bottom:56px;transition-delay:.1s">The <em>faces</em> of XAL</h2>
+    <div class="faculty-grid" data-stagger>
+      <!-- Lead Founder / Director -->
+      <div class="faculty-card faculty-card--featured reveal">
+        <div class="fc-img">
+            <img src="images/G1.jpg" alt="Ganesan Narayanasamy - Founder & CEO">
+        </div>
+        <div class="fc-body">
+          <span class="fc-tag">⭐ Founder & CEO </span>
+          <div class="fc-name">GANESAN NARAYANASAMY</div>
+          <div class="fc-title">Founder · Investor</div>
+          <div class="fc-desc">The visionary behind XAL — with a deep background in child education and learning psychology. Built XAL from a single classroom into a three-country academy.</div>
+          <div class="fc-exp">
+            <div class="fc-exp-item"><div class="fc-exp-label">Experience</div><div class="fc-exp-val">30+ Years</div></div>
+            <div class="fc-exp-item"><div class="fc-exp-label">Specialty</div><div class="fc-exp-val">Chip Design</div></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="faculty-card reveal" style="transition-delay:.08s">
+        <div class="fc-img"><img src="images/hero 3.jpeg" alt="Mrs. Kamala Venugopal"></div>
+        <div class="fc-body">
+          <span class="fc-tag">Abacus & Vedic Maths</span>
+          <div class="fc-name">Mrs. Kamala Venugopal</div>
+          <div class="fc-title">Senior Abacus Instructor</div>
+          <div class="fc-desc">Certified Abacus trainer with over 15 years of experience developing strong mental math foundations in children. Expert in Vedic Mathematics and early-stage cognitive skill building</div>
+          <div class="fc-exp">
+            <div class="fc-exp-item"><div class="fc-exp-label">Experience</div><div class="fc-exp-val">15+ Years</div></div>
+            <div class="fc-exp-item"><div class="fc-exp-label">Students</div><div class="fc-exp-val">200+</div></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="faculty-card reveal" style="transition-delay:.16s">
+        <div class="fc-img"><img src="images/hero 3.jpeg" alt="Mrs. [Name]"></div>
+        <div class="fc-body">
+          <span class="fc-tag">Phonics & Language</span>
+          <div class="fc-name">Mrs. Sudha Kannan</div>
+          <div class="fc-title">Lead Phonics Instructor</div>
+          <div class="fc-desc">A specialist in early childhood literacy with a gift for making reading feel like an adventure. Parents consistently credit her with transforming reluctant readers.</div>
+          <div class="fc-exp">
+            <div class="fc-exp-item"><div class="fc-exp-label">Experience</div><div class="fc-exp-val">7+ Years</div></div>
+            <div class="fc-exp-item"><div class="fc-exp-label">Age Focus</div><div class="fc-exp-val">3–8 Years</div></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="faculty-card reveal" style="transition-delay:.24s">
+        <div class="fc-img"><img src="images/hero 3.jpeg" alt="Mrs. [Name]"></div>
+        <div class="fc-body">
+          <span class="fc-tag">Hindi Language</span>
+          <div class="fc-name">Add Faculty Name</div>
+          <div class="fc-title">Hindi Language Instructor</div>
+          <div class="fc-desc">A Hindi literature graduate with a passion for passing on the beauty of the language to the next generation — especially diaspora children reconnecting with their roots.</div>
+          <div class="fc-exp">
+            <div class="fc-exp-item"><div class="fc-exp-label">Experience</div><div class="fc-exp-val">4+ Years</div></div>
+            <div class="fc-exp-item"><div class="fc-exp-label">All Levels</div><div class="fc-exp-val">5–Adult</div></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="faculty-card reveal" style="transition-delay:.32s">
+        <div class="fc-img"><img src="images/hero 3.jpeg" alt="Mrs. [Name]"></div>
+        <div class="fc-body">
+          <span class="fc-tag">Technology</span>
+          <div class="fc-name">Mrs. Gayathri Ramanan</div>
+          <div class="fc-title">Python & Chip Design Instructor</div>
+          <div class="fc-desc">An engineering background combined with a real talent for explaining complex tech concepts to young minds. Students consistently describe his classes as the highlight of their week.</div>
+          <div class="fc-exp">
+            <div class="fc-exp-item"><div class="fc-exp-label">Experience</div><div class="fc-exp-val">5+ Years</div></div>
+            <div class="fc-exp-item"><div class="fc-exp-label">Background</div><div class="fc-exp-val">B.Tech ECE</div></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="faculty-card reveal" style="transition-delay:.4s">
+        <div class="fc-img"><img src="images/hero 3.jpeg" alt="Mrs. Gayathri Devi"></div>
+        <div class="fc-body">
+          <span class="fc-tag">Academic Tuition</span>
+          <div class="fc-name">Mrs. Gayathri Devi</div>
+          <div class="fc-title">Senior Academic Tutor</div>
+          <div class="fc-desc">A dedicated tutor covering Maths, Science, and English across grades 1–10, known for her patience, clarity of explanation, and ability to make every student feel capable.</div>
+          <div class="fc-exp">
+            <div class="fc-exp-item"><div class="fc-exp-label">Experience</div><div class="fc-exp-val">7+ Years</div></div>
+            <div class="fc-exp-item"><div class="fc-exp-label">Grades</div><div class="fc-exp-val">1–10</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- QUOTE -->
+<section class="faculty-quote">
+  <div class="container">
+    <div class="faculty-quote__inner reveal">
+      <div class="faculty-quote__mark">"</div>
+      <div class="faculty-quote__text">The measure of a great teacher isn't how much they know — it's how effectively they transfer that knowing into a child who didn't know before.</div>
+      <div class="faculty-quote__author">— The XAL Teaching Philosophy</div>
+    </div>
+  </div>
+</section>
+
+<!-- JOIN THE TEAM -->
+<section class="join">
+  <div class="container">
+    <div class="join__inner">
+      <div class="reveal">
+        <div class="eyebrow" style="--gold:var(--gold)"><span>Careers at XAL</span></div>
+        <h2 class="join__title">Passionate about teaching? <em>Join us.</em></h2>
+        <p class="join__body">We're always looking for dedicated educators who genuinely love working with children and want to be part of something meaningful. If you have expertise in any of our programme areas and a heart for teaching, we'd love to hear from you.</p>
+        <div class="join__perks">
+          <div class="join__perk">Flexible schedules — morning, evening, and weekend slots available</div>
+          <div class="join__perk">Online & in-person teaching options for all roles</div>
+          <div class="join__perk">Continuous training and curriculum support provided</div>
+          <div class="join__perk">Collaborative, warm team environment with passionate educators</div>
+          <div class="join__perk">Opportunity to reach students across India, USA, and UAE</div>
+        </div>
+      </div>
+      <div class="join__form reveal" style="transition-delay:.15s">
+        <div style="font-family:var(--ff-display);font-size:22px;font-weight:900;color:var(--ink);margin-bottom:24px">Send us your expression of interest</div>
+        <div class="jf-group"><label>Full Name</label><input type="text" placeholder="Your name" /></div>
+        <div class="jf-group"><label>Email Address</label><input type="email" placeholder="your@email.com" /></div>
+        <div class="jf-group"><label>Expertise Area</label>
+          <select>
+            <option>Select your subject area...</option>
+            <option>Abacus & Mental Maths</option>
+            <option>Vedic Mathematics</option>
+            <option>Phonics & English Literacy</option>
+            <option>Hindi Language</option>
+            <option>Python Programming</option>
+            <option>Chip Design / Electronics</option>
+            <option>Academic Tuition</option>
+            <option>Handwriting Skills</option>
+          </select>
+        </div>
+        <div class="jf-group"><label>Tell us about yourself</label><textarea placeholder="Your experience, qualifications, and why you'd like to join XAL..."></textarea></div>
+        <button class="jf-submit">Submit Expression of Interest ✦</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="footer"><div class="container"><div class="footer__grid"><div><div class="nav__logo" style="margin-bottom:0"><div class="nav__logo-badge">XAL</div><div class="nav__logo-name">Xal<em>Tech</em></div></div><p class="footer__brand-about">eXtreme Academy of Learning (XAL) — shaping tomorrow's thinkers, creators, and leaders through joyful, purposeful education since 2018.</p><div class="footer__socials"><a href="#" class="footer__social">f</a><a href="https://www.linkedin.com/in/xal?utm_source=share_via&utm_content=profile&utm_medium=member_android" class="footer__social">in</a><a href="https://www.instagram.com/xal_india?igsh=MW90cjJqNWV0Zzg2eQ==" class="footer__social">ig</a><a href="https://youtube.com/@xaltech192?si=JIl0Swx0CTAFMocG" class="footer__social">yt</a></div></div><div><div class="footer__col-head">Programmes</div><ul class="footer__col-links"><li><a href="courses.html">Abacus</a></li><li><a href="courses.html">Vedic Maths</a></li><li><a href="courses.html">Phonics</a></li><li><a href="courses.html">Hindi Classes </a></li></ul></div><div><div class="footer__col-head">Explore</div><ul class="footer__col-links"><li><a href="about.html">About XAL</a></li><li><a href="faculty.html">Our Faculty</a></li><li><a href="events.html">Events</a></li><li><a href="gallery.html">Gallery</a></li><li><a href="contact.html">Contact</a></li></ul></div><div><div class="footer__col-head">Contact</div><ul class="footer__col-links"><li><a href="tel:+917397784811">+91 73977 84811</a></li><li><a href="#">Chennai, Tamil Nadu</a></li></ul></div></div><div class="footer__bottom"><p>© 2026 eXtreme Academy of Learning. All rights reserved.</p><p>Designed with purpose · Built for excellence</p></div></div></footer>
+<a href="https://wa.me/917397784811" target="_blank" class="wa">💬<div class="wa__tip">Chat on WhatsApp</div></a>
+<script src="xal.js"></script>
+</body>
+</html>

@@ -1,0 +1,660 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" /><meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>XAL Tech — eXtreme Academy of Learning</title>
+<link rel="stylesheet" href="style.css" />
+<style>
+/* ── HOME SPECIFIC ── */
+
+/* HERO */
+.hero {
+  min-height: 100vh;
+  display: grid;
+  grid-template-columns: 55% 45%;
+  padding-top: 72px;
+  position: relative;
+  overflow: hidden;
+}
+.hero__bg {
+  position: absolute; inset: 0;
+  background: radial-gradient(ellipse 80% 60% at 80% 30%, rgba(200,155,60,0.07) 0%, transparent 60%),
+              radial-gradient(ellipse 60% 80% at 5% 70%, rgba(20,22,60,0.8) 0%, transparent 70%);
+}
+.hero__grid-lines {
+  position: absolute; inset: 0;
+  background-image: linear-gradient(rgba(200,155,60,0.03) 1px, transparent 1px),
+                    linear-gradient(90deg, rgba(200,155,60,0.03) 1px, transparent 1px);
+  background-size: 56px 56px;
+}
+.hero__left {
+  position: relative; z-index: 2;
+  display: flex; flex-direction: column; justify-content: center;
+  padding: 80px 56px 80px 48px;
+}
+.hero__pre {
+  display: flex; align-items: center; gap: 12px;
+  margin-bottom: 32px;
+}
+.hero__pre-line { width: 36px; height: 1.5px; background: var(--gold); }
+.hero__pre span { font-size: 11px; font-weight: 700; letter-spacing: 0.2em; text-transform: uppercase; color: var(--gold); }
+.hero__title {
+  font-family: var(--ff-display);
+  font-size: clamp(48px, 6.5vw, 88px);
+  font-weight: 900;
+  line-height: 1.0;
+  letter-spacing: -0.025em;
+  margin-bottom: 28px;
+}
+.hero__title .accent { color: var(--gold); font-weight: 300; font-style: italic; }
+.hero__title .line2 { display: block; font-size: clamp(44px, 6vw, 80px); }
+.hero__sub {
+  font-size: 17px; line-height: 1.75; color: var(--muted-lt); font-weight: 300;
+  max-width: 520px; margin-bottom: 48px;
+}
+.hero__actions { display: flex; gap: 14px; flex-wrap: wrap; }
+.hero__scroll {
+  position: absolute; bottom: 36px; left: 48px;
+  display: flex; align-items: center; gap: 12px;
+  font-size: 11px; letter-spacing: 0.15em; text-transform: uppercase; color: var(--muted);
+  z-index: 2;
+}
+.hero__scroll-line { width: 40px; height: 1px; background: var(--muted); }
+
+.hero__right {
+  position: relative; z-index: 2;
+  display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: 1fr 1fr;
+  gap: 16px; padding: 100px 48px 80px 16px;
+}
+.hero__img-a { grid-column: 1 / 3; grid-row: 1; border-radius: 16px; overflow: hidden; }
+.hero__img-b { border-radius: 12px; overflow: hidden; }
+.hero__img-c { border-radius: 12px; overflow: hidden; background: var(--gold); display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 24px; text-align: center; }
+.hero__stat-big { font-family: var(--ff-display); font-size: 52px; font-weight: 900; color: var(--ink); line-height: 1; }
+.hero__stat-label { font-size: 12px; font-weight: 700; color: var(--ink); opacity: 0.65; letter-spacing: 0.08em; text-transform: uppercase; margin-top: 4px; }
+
+/* STATS STRIP */
+.stats-strip { background: var(--ink-mid); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+.stats-strip__inner { display: flex; }
+.stats-item {
+  flex: 1; padding: 40px 32px;
+  border-right: 1px solid var(--border);
+  text-align: center;
+}
+.stats-item:last-child { border-right: none; }
+.stats-item__num { font-family: var(--ff-display); font-size: 48px; font-weight: 900; color: var(--gold); line-height: 1; }
+.stats-item__label { font-size: 12px; color: var(--muted); letter-spacing: 0.1em; text-transform: uppercase; margin-top: 8px; }
+
+/* MARQUEE */
+.marquee { background: var(--ink); padding: 22px 0; overflow: hidden; border-bottom: 1px solid var(--border); }
+.marquee__track { display: flex; width: max-content; animation: tickerRun 28s linear infinite; }
+.marquee__item { padding: 0 28px; font-size: 14px; font-weight: 500; color: var(--muted); white-space: nowrap; }
+.marquee__item .hi { color: var(--gold); font-weight: 600; }
+.marquee__item::after { content: '◆'; color: var(--gold); opacity: 0.4; margin-left: 28px; font-size: 8px; }
+
+/* COURSES TEASER */
+.courses-teaser { padding: 100px 0; background: var(--ink); }
+.ct-header { display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 60px; gap: 32px; flex-wrap: wrap; }
+.ct-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 2px; background: var(--border); border: 1px solid var(--border); border-radius: 16px; overflow: hidden; }
+.ct-card {
+  background: var(--ink-mid); padding: 32px 28px 28px;
+  transition: background 0.3s; position: relative;
+  overflow: hidden; cursor: pointer;
+}
+.ct-card::after {
+  content: ''; position: absolute; bottom: 0; left: 0; right: 0;
+  height: 3px; background: var(--gold);
+  transform: scaleX(0); transform-origin: left;
+  transition: transform 0.4s var(--ease);
+}
+.ct-card:hover { background: var(--ink-soft); }
+.ct-card:hover::after { transform: scaleX(1); }
+.ct-card--gold { background: var(--gold) !important; }
+.ct-card--gold .ct-num, .ct-card--gold .ct-name, .ct-card--gold .ct-desc, .ct-card--gold .ct-badge { color: var(--ink); }
+.ct-card--gold::after { background: var(--ink); }
+.ct-num { font-family: var(--ff-display); font-size: 11px; font-weight: 900; color: var(--muted); margin-bottom: 20px; letter-spacing: 0.08em; }
+.ct-icon { font-size: 32px; margin-bottom: 16px; }
+.ct-name { font-family: var(--ff-display); font-size: 18px; font-weight: 700; margin-bottom: 10px; color: var(--white); line-height: 1.2; }
+.ct-desc { font-size: 13px; color: var(--muted); line-height: 1.6; margin-bottom: 18px; }
+.ct-badge { display: inline-block; font-size: 10px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--gold); }
+.ct-card--gold .ct-badge { color: var(--ink); }
+
+/* WHY STRIP — editorial, asymmetric */
+.why { background: var(--cream); padding: 100px 0; color: var(--ink); }
+.why__inner { display: grid; grid-template-columns: 1fr 1.2fr; gap: 80px; align-items: center; }
+.why__text-eyebrow { color: var(--gold); }
+.why__text-eyebrow::before { background: var(--gold); }
+.why__title-dk {
+  font-family: var(--ff-display); font-size: clamp(34px, 4vw, 54px);
+  font-weight: 900; line-height: 1.05; letter-spacing: -0.02em; color: var(--ink);
+  margin-bottom: 24px;
+}
+.why__title-dk em { font-style: italic; color: var(--gold); font-weight: 300; }
+.why__body { font-size: 16px; line-height: 1.75; color: #44516A; margin-bottom: 40px; }
+.why__pillars { display: flex; flex-direction: column; gap: 0; }
+.pillar {
+  display: flex; gap: 20px;
+  padding: 22px 0; border-bottom: 1px solid rgba(0,0,0,0.08);
+  transition: padding-left 0.3s var(--ease);
+}
+.pillar:hover { padding-left: 8px; }
+.pillar__num { font-family: var(--ff-display); font-size: 11px; font-weight: 900; color: var(--gold); padding-top: 4px; min-width: 24px; }
+.pillar__title { font-size: 15px; font-weight: 700; color: var(--ink); margin-bottom: 4px; }
+.pillar__desc { font-size: 13px; color: #44516A; line-height: 1.6; }
+.why__visual { position: relative; }
+.why__img-wrap { border-radius: 20px; overflow: hidden; aspect-ratio: 4/5; background: var(--cream-dk); }
+.why__badge {
+  position: absolute; bottom: -20px; left: -20px;
+  background: var(--ink); color: var(--white);
+  border-radius: 14px; padding: 24px 28px;
+  border: 1px solid var(--border);
+}
+.why__badge-num { font-family: var(--ff-display); font-size: 40px; font-weight: 900; color: var(--gold); line-height: 1; }
+.why__badge-label { font-size: 11px; color: var(--muted); letter-spacing: 0.08em; text-transform: uppercase; margin-top: 4px; }
+
+/* TESTIMONIAL */
+.testimonial { padding: 100px 0; background: var(--ink-mid); }
+.test-header { text-align: center; margin-bottom: 60px; }
+.test-grid { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 20px; }
+.test-card {
+  background: var(--ink); border: 1px solid var(--border);
+  border-radius: 16px; padding: 32px;
+  position: relative; transition: border-color 0.3s, transform 0.3s;
+}
+.test-card:hover { border-color: var(--gold); transform: translateY(-5px); }
+.test-stars { color: var(--gold); font-size: 13px; letter-spacing: 3px; margin-bottom: 16px; }
+.test-quote {
+  font-family: var(--ff-serif); font-style: italic;
+  font-size: 16px; line-height: 1.75; color: rgba(255,255,255,0.8);
+  margin-bottom: 24px;
+}
+.test-author { display: flex; align-items: center; gap: 14px; }
+.test-avatar {
+  width: 42px; height: 42px; border-radius: 50%;
+  background: var(--gold); display: flex; align-items: center; justify-content: center;
+  font-family: var(--ff-display); font-weight: 900; font-size: 16px; color: var(--ink);
+  flex-shrink: 0;
+}
+.test-name { font-size: 14px; font-weight: 600; }
+.test-location { font-size: 12px; color: var(--muted); margin-top: 2px; }
+.test-qmark { position: absolute; top: 20px; right: 24px; font-family: var(--ff-display); font-size: 80px; color: rgba(200,155,60,0.08); line-height: 1; pointer-events: none; }
+
+/* EVENTS TEASER */
+.events-teaser { padding: 100px 0; background: var(--ink); }
+.evt-strip { display: grid; grid-template-columns: 1.4fr 1fr 1fr; gap: 20px; margin-top: 56px; }
+.evt-main {
+  background: var(--gold); border-radius: 16px; padding: 40px;
+  display: flex; flex-direction: column; justify-content: space-between;
+  min-height: 360px;
+}
+.evt-main-date { font-size: 11px; font-weight: 700; letter-spacing: 0.15em; text-transform: uppercase; color: rgba(8,9,26,0.6); margin-bottom: 20px; }
+.evt-main-title { font-family: var(--ff-display); font-size: 28px; font-weight: 900; color: var(--ink); line-height: 1.15; margin-bottom: 16px; }
+.evt-main-meta { font-size: 13px; color: rgba(8,9,26,0.65); margin-bottom: 28px; }
+.evt-main .btn--cream { align-self: flex-start; }
+.evt-card {
+  background: var(--ink-mid); border: 1px solid var(--border); border-radius: 16px;
+  padding: 28px; display: flex; flex-direction: column; justify-content: space-between;
+  transition: border-color 0.3s;
+}
+.evt-card:hover { border-color: var(--gold); }
+.evt-card-badge { display: inline-block; background: rgba(200,155,60,0.1); color: var(--gold); font-size: 10px; font-weight: 700; padding: 4px 10px; border-radius: 20px; letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 16px; }
+.evt-card-title { font-family: var(--ff-display); font-size: 18px; font-weight: 700; line-height: 1.25; margin-bottom: 12px; }
+.evt-card-meta { font-size: 12px; color: var(--muted); margin-bottom: 20px; }
+.evt-card-link { font-size: 12px; font-weight: 700; color: var(--gold); letter-spacing: 0.06em; text-transform: uppercase; display: flex; align-items: center; gap: 6px; }
+
+/* CTA BANNER */
+.cta-banner {
+  background: linear-gradient(135deg, var(--gold) 0%, #9A6E1E 100%);
+  padding: 80px 0;
+}
+.cta-banner__inner { display: flex; justify-content: space-between; align-items: center; gap: 40px; flex-wrap: wrap; }
+.cta-banner__text h2 { font-family: var(--ff-display); font-size: clamp(28px,3.5vw,44px); font-weight: 900; color: var(--ink); line-height: 1.1; margin-bottom: 12px; }
+.cta-banner__text p { font-size: 16px; color: rgba(8,9,26,0.65); }
+.cta-banner__actions { display: flex; gap: 12px; flex-shrink: 0; }
+
+/* RESPONSIVE HOME */
+@media (max-width: 1024px) {
+  .ct-grid { grid-template-columns: repeat(2, 1fr); }
+  .test-grid { grid-template-columns: 1fr 1fr; }
+  .evt-strip { grid-template-columns: 1fr; }
+}
+@media (max-width: 900px) {
+  .hero { grid-template-columns: 1fr; min-height: auto; }
+  .hero__right { display: none; }
+  .hero__left { padding: 40px 24px 60px; }
+  .stats-strip__inner { flex-wrap: wrap; }
+  .stats-item { flex: 1 1 45%; border-bottom: 1px solid var(--border); }
+  .why__inner { grid-template-columns: 1fr; }
+  .why__visual { display: none; }
+  .ct-grid { grid-template-columns: 1fr 1fr; }
+  .test-grid { grid-template-columns: 1fr; }
+  .cta-banner__inner { flex-direction: column; text-align: center; }
+}
+@media (max-width: 600px) {
+  .ct-grid { grid-template-columns: 1fr; }
+  .stats-item { flex: 1 1 100%; }
+  .ct-header { flex-direction: column; }
+}
+</style>
+</head>
+<body>
+
+<!-- TICKER -->
+
+
+<!-- NAV -->
+<nav class="nav" id="nav">
+  <a href="index.html" class="nav__logo">
+     <img src="images/xal logo.jpg" alt="XAL Tech Logo" class="nav__logo-img">
+  <div class="nav__logo-name">Xal<em>Tech</em></div>
+  </a>
+  <ul class="nav__links">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="about.html">About</a></li>
+    <li><a href="courses.html">Courses</a></li>
+    <li><a href="faculty.html">Faculty</a></li>
+    <li><a href="gallery.html">Gallery</a></li>
+    <li><a href="events.html">Events</a></li>
+    <li><a href="contact.html">Contact</a></li>
+  </ul>
+  <a href="contact.html" class="nav__cta">Book Free Trial</a>
+  <div class="nav__burger" onclick="this.closest('body').querySelector('.nav__drawer').classList.toggle('open')">
+    <span></span><span></span><span></span>
+  </div>
+</nav>
+
+<!-- MOBILE DRAWER -->
+<div class="nav__drawer">
+  <a href="index.html">Home</a>
+  <a href="about.html">About</a>
+  <a href="courses.html">Courses</a>
+  <a href="faculty.html">Faculty</a>
+  <a href="gallery.html">Gallery</a>
+  <a href="events.html">Events</a>
+  <a href="contact.html">Contact</a>
+  <a href="contact.html" class="cta-mob">Book Free Trial</a>
+</div>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero__bg"></div>
+  <div class="hero__grid-lines"></div>
+  <div class="hero__left reveal">
+    <div class="hero__pre">
+      <div class="hero__pre-line"></div>
+      <span>eXtreme Academy of Learning &nbsp;·&nbsp; Chennai · Since 2018</span>
+    </div>
+    <h1 class="hero__title">
+      Raising<br/>
+      <span class="line2">Minds That</span><br/>
+      <span class="accent">Think&nbsp;Bigger</span>
+    </h1>
+    <p class="hero__sub">
+      From Abacus to Chip Design — XAL equips children with skills that last a lifetime. Trusted by 500+ families across India, the USA, and the UAE.
+    </p>
+    <div class="hero__actions">
+      <a href="contact.html" class="btn btn--gold">Book Free Trial ✦</a>
+      <a href="courses.html" class="btn btn--outline">Explore Courses</a>
+    </div>
+  </div>
+  <div class="hero__right reveal" style="transition-delay:0.15s">
+    <div class="hero__img-a">
+      <div class="ph" style="min-height:260px;border-radius:16px">
+       <img src="images/hero.jpeg"/>
+      </div>
+    </div>
+    <div class="hero__img-b">
+      <div class="ph" style="min-height:180px;border-radius:12px">
+       <img src="images/hero1.jpeg"/>
+      </div>
+    </div>
+    <div class="hero__img-c">
+      <div class="hero__stat-big">500+</div>
+      <img src="images/hero 3.jpeg"/>
+    </div>
+  </div>
+  <div class="hero__scroll">
+    <div class="hero__scroll-line"></div>
+    Scroll to explore
+  </div>
+</section>
+
+<!-- STATS STRIP -->
+<div class="stats-strip">
+  <div class="stats-strip__inner">
+    <div class="stats-item reveal"><div class="stats-item__num">500+</div><div class="stats-item__label">Students Trained</div></div>
+    <div class="stats-item reveal" style="transition-delay:0.1s"><div class="stats-item__num">8+</div><div class="stats-item__label">Unique Programmes</div></div>
+    <div class="stats-item reveal" style="transition-delay:0.2s"><div class="stats-item__num">3</div><div class="stats-item__label">Countries Served</div></div>
+    <div class="stats-item reveal" style="transition-delay:0.3s"><div class="stats-item__num">6+</div><div class="stats-item__label">Years of Excellence</div></div>
+    <div class="stats-item reveal" style="transition-delay:0.4s"><div class="stats-item__num">98%</div><div class="stats-item__label">Parent Satisfaction</div></div>
+  </div>
+</div>
+
+<!-- MARQUEE -->
+<div class="marquee">
+  <div class="marquee__track">
+    <div class="marquee__item"><span class="hi">Abacus</span></div>
+    <div class="marquee__item">Mental Arithmetic Mastery</div>
+    <div class="marquee__item"><span class="hi">Vedic Maths</span></div>
+    <div class="marquee__item">Speed Calculation Techniques</div>
+    <div class="marquee__item"><span class="hi">Phonics</span></div>
+    <div class="marquee__item">Reading & Language Foundation</div>
+    <div class="marquee__item"><span class="hi">Hindi Classes</span></div>
+    <div class="marquee__item">Language & Literature — New!</div>
+    <div class="marquee__item"><span class="hi">Python Programming</span></div>
+    <div class="marquee__item">Future-Ready Coding for Kids</div>
+    <div class="marquee__item"><span class="hi">Chip Design</span></div>
+    <div class="marquee__item">Electronics & Semiconductor Basics</div>
+    <div class="marquee__item"><span class="hi">Abacus</span></div>
+    <div class="marquee__item">Mental Arithmetic Mastery</div>
+    <div class="marquee__item"><span class="hi">Vedic Maths</span></div>
+    <div class="marquee__item">Speed Calculation Techniques</div>
+    <div class="marquee__item"><span class="hi">Phonics</span></div>
+    <div class="marquee__item">Reading & Language Foundation</div>
+    <div class="marquee__item"><span class="hi">Hindi Classes</span></div>
+    <div class="marquee__item">Language & Literature — New!</div>
+    <div class="marquee__item"><span class="hi">Python Programming</span></div>
+    <div class="marquee__item">Future-Ready Coding for Kids</div>
+    <div class="marquee__item"><span class="hi">Chip Design</span></div>
+    <div class="marquee__item">Electronics & Semiconductor Basics</div>
+  </div>
+</div>
+
+<!-- COURSES TEASER -->
+<section class="courses-teaser">
+  <div class="container">
+    <div class="ct-header">
+      <div>
+        <div class="eyebrow reveal"><span>Programmes</span></div>
+        <h2 class="section-title reveal" style="transition-delay:0.1s">Eight ways to <em>unlock</em><br/>your child's potential</h2>
+      </div>
+      <a href="courses.html" class="btn btn--outline reveal" style="transition-delay:0.2s">All Courses →</a>
+    </div>
+    <div class="ct-grid reveal" data-stagger>
+      <div class="ct-card">
+        <div class="ct-num">01</div>
+        <div class="ct-icon">🧮</div>
+        <div class="ct-name">Abacus</div>
+        <div class="ct-desc">Build lightning-fast mental arithmetic using the time-proven abacus method, enhanced for today's learners.</div>
+        <span class="ct-badge">Ages 5–14</span>
+      </div>
+      <div class="ct-card">
+        <div class="ct-num">02</div>
+        <div class="ct-icon">⚡</div>
+        <div class="ct-name">Vedic Maths</div>
+        <div class="ct-desc">Ancient Indian calculation techniques that make complex maths feel effortless and even enjoyable.</div>
+        <span class="ct-badge">Ages 8–16</span>
+      </div>
+      <div class="ct-card">
+        <div class="ct-num">03</div>
+        <div class="ct-icon">🔤</div>
+        <div class="ct-name">Phonics</div>
+        <div class="ct-desc">A play-based programme building strong reading, writing, and pronunciation from the ground up.</div>
+        <span class="ct-badge">Ages 3–8</span>
+      </div>
+      <div class="ct-card ">
+        <div class="ct-num">04</div>
+        <div class="ct-icon">🗣️</div>
+        <div class="ct-name">Hindi Classes</div>
+        <div class="ct-desc">Explore spoken Hindi, script, grammar, and literature — for all age groups. Online & in-person.</div>
+        <span class="ct-badge">Ages 4+</span>
+      </div>
+      <div class="ct-card">
+        <div class="ct-num">05</div>
+        <div class="ct-icon">🐍</div>
+        <div class="ct-name">Python Programming</div>
+        <div class="ct-desc">Beginner-friendly coding introducing logic, automation, and real problem-solving through Python.</div>
+        <span class="ct-badge">Ages 10+</span>
+      </div>
+      <div class="ct-card">
+        <div class="ct-num">06</div>
+        <div class="ct-icon">🖊️</div>
+        <div class="ct-name">Handwriting Skills</div>
+        <div class="ct-desc">Confident, beautiful penmanship that sharpens fine motor skills and brings clarity of expression.</div>
+        <span class="ct-badge">Ages 4–12</span>
+      </div>
+      <div class="ct-card">
+        <div class="ct-num">07</div>
+        <div class="ct-icon">📚</div>
+        <div class="ct-name">Academic Tuition</div>
+        <div class="ct-desc">Personalised school-curriculum support helping students master core subjects with growing confidence.</div>
+        <span class="ct-badge">Grades 1–10</span>
+      </div>
+      <div class="ct-card">
+        <div class="ct-num">08</div>
+        <div class="ct-icon">🔬</div>
+        <div class="ct-name">Chip Design</div>
+        <div class="ct-desc">An introduction to electronics and semiconductor thinking — sparking tomorrow's engineers today.</div>
+        <span class="ct-badge">Ages 14+</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WHY XAL -->
+<section class="why">
+  <div class="container">
+    <div class="why__inner">
+      <div>
+        <div class="eyebrow why__text-eyebrow reveal"><span>Why Choose XAL</span></div>
+        <h2 class="why__title-dk reveal" style="transition-delay:0.1s">Not just a tuition centre. A place where children <em>discover</em> what they're capable of.</h2>
+        <p class="why__body reveal" style="transition-delay:0.15s">Founded in Chennai in 2018, eXtreme Academy of Learning was built on a simple belief: every child has extraordinary potential waiting to be unlocked. Our methods are proven, our teachers are passionate, and our results speak for themselves.</p>
+        <div class="why__pillars reveal" style="transition-delay:0.2s">
+          <div class="pillar">
+            <div class="pillar__num">01</div>
+            <div>
+              <div class="pillar__title">Personalised Learning Paths</div>
+              <div class="pillar__desc">Every child progresses at their own pace with individual attention from our expert faculty.</div>
+            </div>
+          </div>
+          <div class="pillar">
+            <div class="pillar__num">02</div>
+            <div>
+              <div class="pillar__title">Online & In-Person, Globally</div>
+              <div class="pillar__desc">Whether you're in Chennai, Chicago, or Dubai — our hybrid model delivers consistent quality.</div>
+            </div>
+          </div>
+          <div class="pillar">
+            <div class="pillar__num">03</div>
+            <div>
+              <div class="pillar__title">Progress Tracking & Reports</div>
+              <div class="pillar__desc">Regular assessments and parent updates keep families informed at every step.</div>
+            </div>
+          </div>
+          <div class="pillar">
+            <div class="pillar__num">04</div>
+            <div>
+              <div class="pillar__title">Award-Winning Curriculum</div>
+              <div class="pillar__desc">Programmes designed by subject experts, refined through 6+ years of real-world teaching.</div>
+            </div>
+          </div>
+        </div>
+        <a href="about.html" class="btn btn--gold reveal" style="margin-top:36px;transition-delay:0.25s">Our Story →</a>
+      </div>
+      <div class="why__visual reveal--right">
+        <div class="why__img-wrap">
+          <div class="ph" style="min-height:500px;border-radius:20px">
+           <img src="images/hero1.jpeg"/>
+          </div>
+        </div>
+        <div class="why__badge">
+          <div class="why__badge-num">98%</div>
+          <div class="why__badge-label">Parent<br/>Satisfaction</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="testimonial">
+  <div class="container">
+    <div class="test-header reveal">
+      <div class="eyebrow" style="justify-content:center;margin-bottom:16px"><span>Testimonials</span></div>
+      <h2 class="section-title" style="text-align:center">What the <em>XAL family</em> says</h2>
+    </div>
+    <div class="test-grid" data-stagger>
+      <div class="test-card reveal">
+        <div class="test-qmark">"</div>
+        <div class="test-stars">★★★★★</div>
+        <div class="test-quote">"My daughter used to dread maths. After just three months at XAL, she's solving problems for fun. The Abacus programme completely changed her relationship with numbers."</div>
+        <div class="test-author">
+          <div class="test-avatar">P</div>
+          <div>
+            <div class="test-name">Priya Raghavan</div>
+            <div class="test-location">Parent · Chennai, India</div>
+          </div>
+        </div>
+      </div>
+      <div class="test-card reveal" style="transition-delay:0.1s">
+        <div class="test-qmark">"</div>
+        <div class="test-stars">★★★★★</div>
+        <div class="test-quote">"Being in New Jersey, quality was our concern. XAL's online sessions exceeded every expectation. Patient teachers, structured lessons, and real results — highly recommend."</div>
+        <div class="test-author">
+          <div class="test-avatar">A</div>
+          <div>
+            <div class="test-name">Arjun Nair</div>
+            <div class="test-location">Parent · New Jersey, USA</div>
+          </div>
+        </div>
+      </div>
+      <div class="test-card reveal" style="transition-delay:0.2s">
+        <div class="test-qmark">"</div>
+        <div class="test-stars">★★★★★</div>
+        <div class="test-quote">"The Vedic Maths classes gave my son a real edge. He went from average to top 5% in his school. The techniques XAL teaches feel like a superpower once you learn them."</div>
+        <div class="test-author">
+          <div class="test-avatar">F</div>
+          <div>
+            <div class="test-name">Fatima Al-Rashidi</div>
+            <div class="test-location">Parent · Dubai, UAE</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EVENTS TEASER -->
+<section class="events-teaser">
+  <div class="container">
+    <div class="ct-header">
+      <div>
+        <div class="eyebrow reveal"><span>Events</span></div>
+        <h2 class="section-title reveal" style="transition-delay:0.1s">Learning that <em>comes alive</em><br/>beyond the classroom</h2>
+      </div>
+      <a href="events.html" class="btn btn--outline reveal" style="transition-delay:0.2s">All Events →</a>
+    </div>
+    <div class="evt-strip">
+      <div class="evt-main reveal">
+        <div>
+          <div class="evt-main-date">📅 March 22, 2025 · Chennai</div>
+          <div class="evt-main-title">Abacus State Championship 2025</div>
+          <div class="evt-main-meta">🏆 Open to all levels · 200+ participants expected</div>
+        </div>
+        <a href="contact.html" class="btn btn--cream">Register Now →</a>
+      </div>
+      <div class="evt-card reveal" style="transition-delay:0.1s">
+        <div>
+          <div class="evt-card-badge">📅 April 5, 2025</div>
+          <div class="evt-card-title">Hindi Language Inauguration Day</div>
+          <div class="evt-card-meta">🌐 Online + In-Person · All Welcome</div>
+        </div>
+        <a href="contact.html" class="evt-card-link">Register →</a>
+      </div>
+      <div class="evt-card reveal" style="transition-delay:0.2s">
+        <div>
+          <div class="evt-card-badge">📅 April 19, 2025</div>
+          <div class="evt-card-title">Parent Orientation & Open House</div>
+          <div class="evt-card-meta">📍 XAL Chennai Campus · 10:00 AM</div>
+        </div>
+        <a href="contact.html" class="evt-card-link">Register →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA BANNER -->
+<div class="cta-banner">
+  <div class="container">
+    <div class="cta-banner__inner">
+      <div class="cta-banner__text reveal">
+        <h2>Ready to see the difference<br/>XAL makes?</h2>
+        <p>Book a free trial class — no pressure, no commitment.</p>
+      </div>
+      <div class="cta-banner__actions reveal" style="transition-delay:0.15s">
+        <a href="contact.html" class="btn btn--cream">Book Free Trial</a>
+        <a href="tel:+917397784811" class="btn" style="background:rgba(8,9,26,0.2);color:var(--ink);border:1.5px solid rgba(8,9,26,0.3)">📞 Call Us</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="container">
+    <div class="footer__grid">
+      <div>
+        <div class="nav__logo" style="margin-bottom:0">
+          <div class="nav__logo-badge">XAL</div>
+          <div class="nav__logo-name">Xal<em>Tech</em></div>
+        </div>
+        <p class="footer__brand-about">eXtreme Academy of Learning (XAL) — shaping tomorrow's thinkers, creators, and leaders through joyful, purposeful education since 2018. Chennai · USA · UAE.</p>
+        <div class="footer__socials">
+          <a href="#" class="footer__social">f</a>
+          <a href="https://www.linkedin.com/in/xal?utm_source=share_via&utm_content=profile&utm_medium=member_android" class="footer__social">in</a>
+          <a href="https://www.instagram.com/xal_india?igsh=MW90cjJqNWV0Zzg2eQ==" class="footer__social">ig</a>
+          <a href="https://youtube.com/@xaltech192?si=JIl0Swx0CTAFMocG" class="footer__social">yt</a>
+        </div>
+      </div>
+      <div>
+        <div class="footer__col-head">Programmes</div>
+        <ul class="footer__col-links">
+          <li><a href="courses.html">Abacus</a></li>
+          <li><a href="courses.html">Vedic Maths</a></li>
+          <li><a href="courses.html">Phonics</a></li>
+          <li><a href="courses.html">Hindi Classes</a></li>
+          <li><a href="courses.html">Python Programming</a></li>
+          <li><a href="courses.html">Chip Design</a></li>
+          <li><a href="courses.html">Academic Tuition</a></li>
+        </ul>
+      </div>
+      <div>
+        <div class="footer__col-head">Explore</div>
+        <ul class="footer__col-links">
+          <li><a href="about.html">About XAL</a></li>
+          <li><a href="faculty.html">Our Faculty</a></li>
+          <li><a href="events.html">Events</a></li>
+          <li><a href="gallery.html">Gallery</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </div>
+      <div>
+        <div class="footer__col-head">Contact</div>
+        <ul class="footer__col-links">
+          <li><a href="tel:+917397784811">+91 73977 84811</a></li>
+          <li><a href="#">Chennai, Tamil Nadu</a></li>
+          <li><a href="contact.html">Online Classes — Worldwide</a></li>
+        </ul>
+        <div style="margin-top:28px">
+          <div class="footer__col-head">Global Reach</div>
+          <div class="footer__flags">
+            <div class="footer__flag">🇮🇳 India</div>
+            <div class="footer__flag">🇺🇸 USA</div>
+            <div class="footer__flag">🇦🇪 UAE</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="footer__bottom">
+      <p>© 2026 eXtreme Academy of Learning. All rights reserved.</p>
+      <p>Designed with purpose · Built for excellence</p>
+    </div>
+  </div>
+</footer>
+
+<a href="https://wa.me/917397784811" target="_blank" class="wa">
+  💬<div class="wa__tip">Chat on WhatsApp</div>
+</a>
+
+<script src="xal.js"></script>
+</body>
+</html>

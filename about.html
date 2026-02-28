@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" /><meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>About — XAL Tech</title>
+<link rel="stylesheet" href="style.css" />
+<style>
+.page-hero { padding: 160px 0 80px; background: var(--ink); position: relative; overflow: hidden; }
+.page-hero__bg { position: absolute; inset: 0; background: radial-gradient(ellipse 60% 80% at 90% 50%, rgba(200,155,60,0.07) 0%, transparent 60%); }
+.page-hero__grid { position: absolute; inset: 0; background-image: linear-gradient(rgba(200,155,60,0.03) 1px,transparent 1px),linear-gradient(90deg,rgba(200,155,60,0.03) 1px,transparent 1px); background-size: 56px 56px; }
+.page-hero__inner { position: relative; z-index: 2; }
+.page-hero__label { font-size: 11px; font-weight: 700; letter-spacing: 0.2em; text-transform: uppercase; color: var(--gold); margin-bottom: 20px; display: flex; align-items: center; gap: 12px; }
+.page-hero__label::before { content: ''; width: 32px; height: 1.5px; background: var(--gold); display: block; }
+.page-hero__title { font-family: var(--ff-display); font-size: clamp(48px, 7vw, 100px); font-weight: 900; line-height: 0.95; letter-spacing: -0.03em; }
+.page-hero__title em { font-style: italic; color: var(--gold); font-weight: 300; }
+.page-hero__sub { font-size: 18px; line-height: 1.75; color: var(--muted-lt); font-weight: 300; max-width: 560px; margin-top: 28px; }
+
+/* STORY */
+.story { padding: 100px 0; background: var(--cream); color: var(--ink); }
+.story__inner { display: grid; grid-template-columns: 1fr 1.5fr; gap: 80px; align-items: start; }
+.story__left { position: sticky; top: 100px; }
+.story__year { font-family: var(--ff-display); font-size: 120px; font-weight: 900; color: rgba(200,155,60,0.15); line-height: 1; }
+.story__since { font-family: var(--ff-display); font-size: 18px; font-weight: 700; color: var(--gold); margin-top: -24px; }
+.story__img-wrap { margin-top: 32px; border-radius: 16px; overflow: hidden; }
+.story__right { padding-top: 8px; }
+.story__pull { font-family: var(--ff-display); font-size: clamp(28px,3.5vw,42px); font-weight: 900; line-height: 1.1; color: var(--ink); margin-bottom: 28px; letter-spacing: -0.02em; }
+.story__pull em { font-style: italic; color: var(--gold); font-weight: 300; }
+.story__body p { font-size: 16px; line-height: 1.8; color: #44516A; margin-bottom: 20px; }
+
+/* TIMELINE */
+.timeline-section { padding: 100px 0; background: var(--ink); }
+.timeline { position: relative; max-width: 760px; margin: 60px auto 0; }
+.timeline::before { content: ''; position: absolute; left: 0; top: 0; bottom: 0; width: 1.5px; background: var(--border); }
+.tl-item { display: grid; grid-template-columns: 140px 1fr; gap: 40px; margin-bottom: 52px; position: relative; padding-left: 0; }
+.tl-item::before { content: ''; position: absolute; left: -5.5px; top: 8px; width: 11px; height: 11px; background: var(--gold); border-radius: 50%; box-shadow: 0 0 0 4px rgba(200,155,60,0.2); }
+.tl-year { font-family: var(--ff-display); font-size: 28px; font-weight: 900; color: var(--gold); text-align: right; padding-top: 2px; }
+.tl-content { padding-left: 32px; }
+.tl-title { font-size: 17px; font-weight: 700; color: var(--white); margin-bottom: 8px; }
+.tl-desc { font-size: 14px; color: var(--muted); line-height: 1.7; }
+
+/* MISSION/VISION */
+.mv { background: var(--ink-mid); padding: 100px 0; }
+.mv__grid { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 2px; background: var(--border); border: 1px solid var(--border); border-radius: 16px; overflow: hidden; }
+.mv__card { background: var(--ink-mid); padding: 48px 36px; }
+.mv__card-icon { font-size: 36px; margin-bottom: 20px; }
+.mv__card-label { font-size: 10px; font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase; color: var(--gold); margin-bottom: 14px; }
+.mv__card-title { font-family: var(--ff-display); font-size: 26px; font-weight: 900; margin-bottom: 16px; line-height: 1.15; }
+.mv__card-body { font-size: 14px; color: var(--muted); line-height: 1.7; }
+
+/* GLOBAL */
+.global { padding: 100px 0; background: var(--cream); color: var(--ink); }
+.global__inner { display: grid; grid-template-columns: 1.2fr 1fr; gap: 80px; align-items: center; }
+.global__title { font-family: var(--ff-display); font-size: clamp(32px,4vw,52px); font-weight: 900; color: var(--ink); margin-bottom: 20px; letter-spacing: -0.02em; line-height: 1.05; }
+.global__title em { font-style: italic; color: var(--gold); font-weight: 300; }
+.global__body { font-size: 15px; color: #44516A; line-height: 1.75; margin-bottom: 36px; }
+.global__cards { display: flex; flex-direction: column; gap: 16px; }
+.global__card { display: flex; gap: 20px; align-items: center; padding: 20px 24px; background: var(--cream-dk); border-radius: 12px; border-left: 3px solid var(--gold); transition: transform 0.3s; }
+.global__card:hover { transform: translateX(6px); }
+.global__card-flag { font-size: 32px; }
+.global__card-name { font-size: 16px; font-weight: 700; color: var(--ink); }
+.global__card-detail { font-size: 13px; color: #44516A; margin-top: 2px; }
+.global__img-wrap { border-radius: 20px; overflow: hidden; }
+
+/* VALUES */
+.values { padding: 100px 0; background: var(--ink); }
+.values__grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; margin-top: 60px; }
+.value-card {
+  padding: 36px 28px; background: var(--ink-mid);
+  border: 1px solid var(--border); border-radius: 16px;
+  transition: all 0.3s;
+}
+.value-card:hover { border-color: var(--gold); transform: translateY(-5px); }
+.value-card__num { font-family: var(--ff-display); font-size: 48px; font-weight: 900; color: rgba(200,155,60,0.15); line-height: 1; margin-bottom: 12px; }
+.value-card__title { font-size: 16px; font-weight: 700; margin-bottom: 10px; }
+.value-card__body { font-size: 13px; color: var(--muted); line-height: 1.7; }
+
+@media (max-width: 900px) {
+  .story__inner { grid-template-columns: 1fr; }
+  .story__left { position: static; }
+  .story__year { font-size: 72px; }
+  .mv__grid { grid-template-columns: 1fr; }
+  .global__inner { grid-template-columns: 1fr; }
+  .global__img-wrap { display: none; }
+  .values__grid { grid-template-columns: 1fr 1fr; }
+  .timeline { padding-left: 20px; }
+  .tl-item { grid-template-columns: 80px 1fr; gap: 20px; }
+  .tl-year { font-size: 20px; }
+}
+@media (max-width: 600px) {
+  .values__grid { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+</div></div>
+
+<nav class="nav" id="nav">
+  <a href="index.html" class="nav__logo"><img src="images/xal logo.jpg" alt="XAL Tech Logo" class="nav__logo-img">
+  <div class="nav__logo-name">Xal<em>Tech</em></div></a>
+  <ul class="nav__links">
+    <li><a href="index.html">Home</a></li><li><a href="about.html">About</a></li><li><a href="courses.html">Courses</a></li><li><a href="faculty.html">Faculty</a></li><li><a href="gallery.html">Gallery</a></li><li><a href="events.html">Events</a></li><li><a href="contact.html">Contact</a></li>
+  </ul>
+  <a href="contact.html" class="nav__cta">Book Free Trial</a>
+  <div class="nav__burger" onclick="this.closest('body').querySelector('.nav__drawer').classList.toggle('open')"><span></span><span></span><span></span></div>
+</nav>
+<div class="nav__drawer"><a href="index.html">Home</a><a href="about.html">About</a><a href="courses.html">Courses</a><a href="faculty.html">Faculty</a><a href="gallery.html">Gallery</a><a href="events.html">Events</a><a href="contact.html">Contact</a><a href="contact.html" class="cta-mob">Book Free Trial</a></div>
+
+<!-- PAGE HERO -->
+<section class="page-hero">
+  <div class="page-hero__bg"></div><div class="page-hero__grid"></div>
+  <div class="container">
+    <div class="page-hero__inner reveal">
+      <div class="page-hero__label">Our Story</div>
+      <h1 class="page-hero__title">We exist to<br/>make children<br/><em>extraordinary</em></h1>
+      <p class="page-hero__sub">Born in a classroom in Chennai, XAL has grown into a movement — one that's changing how children across three countries think, learn, and grow.</p>
+    </div>
+  </div>
+</section>
+
+<!-- STORY -->
+<section class="story">
+  <div class="container">
+    <div class="story__inner">
+      <div class="story__left reveal--left">
+        <div class="story__year">2018</div>
+        <div class="story__since">The year it all began</div>
+        <div class="story__img-wrap" style="margin-top:24px">
+          <div class="ph" style="min-height:280px;border-radius:16px;background:var(--cream-dk);border-color:rgba(0,0,0,0.08)"><img src="images/hero 3.jpeg" alt="XAL First Classroom" class="ph__img"><div class="ph__label" style="color:#8899AA">XAL First Classroom</div></div>
+        </div>
+      </div>
+      <div class="story__right reveal">
+        <h2 class="story__pull">One classroom.<br/>One belief.<br/><em>Every child is capable of greatness.</em></h2>
+        <div class="story__body">
+          <p>eXtreme Academy of Learning was founded in 2018 by educators who believed that the Indian education system — while rich in tradition — was leaving too many children behind. Not because they weren't intelligent, but because no one had shown them the right techniques.</p>
+          <p>Starting with Abacus and Vedic Maths in a modest space in Chennai, XAL quickly earned a reputation for results that parents could see and children could feel. Within two years, the academy had expanded to include Phonics, Handwriting, and Academic Tuition — each programme crafted with the same care and precision as the first.</p>
+          <p>By 2022, families in the USA and UAE began requesting XAL's programmes online. What started as a local academy was becoming something far larger — a global learning community united by the belief that the right education changes everything.</p>
+          <p>Today, XAL operates across three countries, serves 500+ students, and continues to grow — now adding Hindi Language Classes to its ever-expanding portfolio of life-changing programmes.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TIMELINE -->
+<section class="timeline-section">
+  <div class="container">
+    <div class="eyebrow reveal" style="justify-content:center;margin-bottom:16px"><span>Our Journey</span></div>
+    <h2 class="section-title reveal" style="text-align:center;transition-delay:0.1s">Six years of <em>milestones</em></h2>
+    <div class="timeline reveal" style="transition-delay:0.15s">
+      <div class="tl-item">
+        <div class="tl-year">2018</div>
+        <div class="tl-content">
+          <div class="tl-title">XAL is Founded in Chennai</div>
+          <div class="tl-desc">eXtreme Academy of Learning opens with Abacus and Vedic Maths — welcoming its first cohort of 12 students in Chennai, Tamil Nadu.</div>
+        </div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-year">2019</div>
+        <div class="tl-content">
+          <div class="tl-title">Phonics & Handwriting Programmes Launch</div>
+          <div class="tl-desc">Responding to parent demand, XAL expands into literacy with Phonics and a structured Handwriting Skills programme for young learners.</div>
+        </div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-year">2020</div>
+        <div class="tl-content">
+          <div class="tl-title">Online Platform Goes Live</div>
+          <div class="tl-desc">XAL pivots to a fully hybrid model — bringing the same quality experience to families anywhere in the world through live online classes.</div>
+        </div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-year">2022</div>
+        <div class="tl-content">
+          <div class="tl-title">Global Expansion: USA & UAE</div>
+          <div class="tl-desc">XAL officially serves families in the United States and the United Arab Emirates — our first step towards becoming a truly global academy.</div>
+        </div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-year">2023</div>
+        <div class="tl-content">
+          <div class="tl-title">Python & Chip Design Programmes Launch</div>
+          <div class="tl-desc">XAL enters the technology space with future-focused programmes in Python Programming and introductory Chip Design for teens.</div>
+        </div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-year">2025</div>
+        <div class="tl-content">
+          <div class="tl-title">Hindi Language Classes — Now Open</div>
+          <div class="tl-desc">XAL adds Hindi Language & Literature to its portfolio — welcoming students of all ages to explore one of India's most beautiful languages.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MISSION VISION VALUES -->
+<section class="mv">
+  <div class="container">
+    <div class="eyebrow reveal" style="justify-content:center;margin-bottom:16px"><span>What Drives Us</span></div>
+    <h2 class="section-title reveal" style="text-align:center;margin-bottom:52px;transition-delay:0.1s">Our <em>mission</em>, vision &amp; purpose</h2>
+    <div class="mv__grid reveal" style="transition-delay:0.15s">
+      <div class="mv__card">
+        <div class="mv__card-icon">🎯</div>
+        <div class="mv__card-label">Mission</div>
+        <div class="mv__card-title">To unlock every child's full potential</div>
+        <div class="mv__card-body">We use proven techniques — Abacus, Vedic Maths, Phonics, and more — to cultivate confidence, creativity, and critical thinking in every child we teach. No child is left behind.</div>
+      </div>
+      <div class="mv__card">
+        <div class="mv__card-icon">🌟</div>
+        <div class="mv__card-label">Vision</div>
+        <div class="mv__card-title">A world where every child learns with joy</div>
+        <div class="mv__card-body">We envision a global community of young learners who don't just perform academically — but who love the process of learning and carry that love for life.</div>
+      </div>
+      <div class="mv__card">
+        <div class="mv__card-icon">💡</div>
+        <div class="mv__card-label">Approach</div>
+        <div class="mv__card-title">Proven methods. Personal attention.</div>
+        <div class="mv__card-body">Every programme at XAL combines time-tested pedagogical methods with deeply personalised instruction — because we believe the teacher-student relationship is the most powerful tool in education.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- GLOBAL PRESENCE -->
+<section class="global">
+  <div class="container">
+    <div class="global__inner">
+      <div>
+        <div class="eyebrow why__text-eyebrow reveal"><span>Global Presence</span></div>
+        <h2 class="global__title reveal" style="transition-delay:0.1s">Learning without <em>borders</em></h2>
+        <p class="global__body reveal" style="transition-delay:0.15s">What started in a single room in Chennai now reaches families across three countries. Through our live online platform, XAL's world-class instruction is available to any child, anywhere.</p>
+        <div class="global__cards reveal" style="transition-delay:0.2s">
+          <div class="global__card">
+            <div class="global__card-flag">🇮🇳</div>
+            <div>
+              <div class="global__card-name">India — Headquarters</div>
+              <div class="global__card-detail">Chennai, Tamil Nadu · In-person & Online · Primary Hub</div>
+            </div>
+          </div>
+          <div class="global__card">
+            <div class="global__card-flag">🇺🇸</div>
+            <div>
+              <div class="global__card-name">United States of America</div>
+              <div class="global__card-detail">Online Classes · Serving Tamil & Indian communities across the US</div>
+            </div>
+          </div>
+          <div class="global__card">
+            <div class="global__card-flag">🇦🇪</div>
+            <div>
+              <div class="global__card-name">United Arab Emirates</div>
+              <div class="global__card-detail">Online Classes · Dubai, Abu Dhabi & across the UAE</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="global__img-wrap reveal--right">
+        <div class="global__img-wrap reveal--right">
+          <img src="images/WorldMap1.png" alt="XAL Global Presence Map">
+        </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- VALUES -->
+<section class="values">
+  <div class="container">
+    <div class="eyebrow reveal"><span>Core Values</span></div>
+    <h2 class="section-title reveal" style="transition-delay:0.1s;margin-bottom:0">The principles <em>behind</em><br/>everything we do</h2>
+    <div class="values__grid">
+      <div class="value-card reveal"><div class="value-card__num">01</div><div class="value-card__title">Child-First Thinking</div><div class="value-card__body">Every decision — from curriculum design to class scheduling — is made with the child's best interest and experience at the centre.</div></div>
+      <div class="value-card reveal" style="transition-delay:0.08s"><div class="value-card__num">02</div><div class="value-card__title">Excellence Without Pressure</div><div class="value-card__body">We believe the best results come from building genuine love for learning — not fear, pressure, or rote memorisation.</div></div>
+      <div class="value-card reveal" style="transition-delay:0.16s"><div class="value-card__num">03</div><div class="value-card__title">Inclusive, Global Access</div><div class="value-card__body">Geography should never limit a child's access to quality education. Our online model ensures no family is left out.</div></div>
+      <div class="value-card reveal" style="transition-delay:0.24s"><div class="value-card__num">04</div><div class="value-card__title">Continuous Improvement</div><div class="value-card__body">We constantly refine our programmes based on student outcomes, parent feedback, and the latest developments in learning science.</div></div>
+      <div class="value-card reveal" style="transition-delay:0.32s"><div class="value-card__num">05</div><div class="value-card__title">Transparency & Trust</div><div class="value-card__body">Parents are partners. We maintain open communication, regular progress reports, and honest conversations about every child's growth.</div></div>
+      <div class="value-card reveal" style="transition-delay:0.4s"><div class="value-card__num">06</div><div class="value-card__title">Cultural Roots, Global Vision</div><div class="value-card__body">We honour the rich traditions of Indian education — Abacus, Vedic Maths, Hindi — while preparing students for a global future.</div></div>
+    </div>
+  </div>
+</section>
+
+<footer class="footer"><div class="container"><div class="footer__grid"><div><div class="nav__logo" style="margin-bottom:0"><div class="nav__logo-badge">XAL</div><div class="nav__logo-name">Xal<em>Tech</em></div></div><p class="footer__brand-about">eXtreme Academy of Learning (XAL) — shaping tomorrow's thinkers, creators, and leaders through joyful, purposeful education since 2018.</p><div class="footer__socials"><a href="#" class="footer__social">f</a><a href="https://www.linkedin.com/in/xal?utm_source=share_via&utm_content=profile&utm_medium=member_android" class="footer__social">in</a><a href="https://www.instagram.com/xal_india?igsh=MW90cjJqNWV0Zzg2eQ==" class="footer__social">ig</a><a href="https://youtube.com/@xaltech192?si=JIl0Swx0CTAFMocG" class="footer__social">yt</a></div></div><div><div class="footer__col-head">Programmes</div><ul class="footer__col-links"><li><a href="courses.html">Abacus</a></li><li><a href="courses.html">Vedic Maths</a></li><li><a href="courses.html">Phonics</a></li><li><a href="courses.html">Hindi Classes </a></li><li><a href="courses.html">Python Programming</a></li></ul></div><div><div class="footer__col-head">Explore</div><ul class="footer__col-links"><li><a href="about.html">About XAL</a></li><li><a href="faculty.html">Our Faculty</a></li><li><a href="events.html">Events</a></li><li><a href="gallery.html">Gallery</a></li><li><a href="contact.html">Contact</a></li></ul></div><div><div class="footer__col-head">Contact</div><ul class="footer__col-links"><li><a href="tel:+917397784811">+91 73977 84811</a></li><li><a href="#">Chennai, Tamil Nadu</a></li></ul></div></div><div class="footer__bottom"><p>© 2026 eXtreme Academy of Learning. All rights reserved.</p><p>Designed with purpose · Built for excellence</p></div></div></footer>
+<a href="https://wa.me/917397784811" target="_blank" class="wa">💬<div class="wa__tip">Chat on WhatsApp</div></a>
+<script src="xal.js"></script>
+</body>
+</html>
